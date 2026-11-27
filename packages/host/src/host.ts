@@ -68,6 +68,8 @@ export interface HostOptions {
   /** an outbound proxy for a source, e.g. "http://user:pass@host:port" */
   proxy?: (sourceId: string) => string | undefined;
   onCall?: (event: CallEvent) => void;
+  /** asked before a call goes out to the site; throwing stops it there, while cached answers still come back */
+  admit?: (sourceId: string, op: Operation) => void;
   log?: (sourceId: string, message: string, data?: unknown) => void;
   /** how long each kind of answer is kept, in ms */
   ttl?: Partial<Record<Operation, number>>;
@@ -238,6 +240,7 @@ export class SourceHost {
       this.opts.onCall?.({ sourceId: id, op, ms: performance.now() - started, cached: true, ok: true });
       return hit;
     }
+    this.opts.admit?.(id, op);
     try {
       const value = await work(e, this.context(id));
       await this.cache.set(cacheKey, value, e.source.cache?.[op] ?? this.opts.ttl?.[op] ?? TTL[op]);

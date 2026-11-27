@@ -83,6 +83,25 @@ describe("SourceHost", () => {
     await expect(host.search("fake-en", "x")).rejects.toMatchObject({ kind: "unsupported" });
   });
 
+  test("admit can stop calls to the site, but not answers already cached", async () => {
+    const { ext, calls } = fake();
+    let open = true;
+    const events: boolean[] = [];
+    const host = new SourceHost({
+      admit: () => {
+        if (!open) throw new SourceError("network", "resting");
+      },
+      onCall: (e) => events.push(e.cached),
+    });
+    host.register(ext);
+    await host.list("fake-en", "latest");
+    open = false;
+    await host.list("fake-en", "latest");
+    await expect(host.manga("fake-en", "a")).rejects.toMatchObject({ kind: "network" });
+    expect(calls()).toBe(1);
+    expect(events).toEqual([false, true]);
+  });
+
   test("a source id can't be claimed by two packages", () => {
     const host = new SourceHost();
     host.register(fake().ext);
