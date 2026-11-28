@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-11-28T12:21:49.791Z",
+  "generatedAt": "2026-11-28T12:36:01.541Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -23,11 +23,11 @@
     {
       "pkg": "storm.anisto.anime4up",
       "name": "Anime4up",
-      "version": "1.0.17",
+      "version": "1.0.18",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anime4up-1.0.17.js",
-      "sha256": "663e87822477f651659f988500038bc38d3929490329873f741b7bcb62ab738c",
-      "size": 40954,
+      "file": "extensions/storm.anisto.anime4up-1.0.18.js",
+      "sha256": "d538e424bfbeab3e73e5b82ef8b8293fd0ddce91f4bfbd6b04a43df1193bb925",
+      "size": 41108,
       "sources": [
         {
           "id": "anime4up",
