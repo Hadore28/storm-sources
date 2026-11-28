@@ -260,7 +260,13 @@ const anime3rb = defineAnimeSource({
     const snap = [...html.matchAll(/wire:snapshot="([^"]*)"/g)].map((m) => decodeEntities(m[1])).find((s) => s.includes('"name":"video.show-video"'));
     const player = snap ? (JSON.parse(snap) as { data?: { video_url?: string } }).data?.video_url : undefined;
     if (!player) throw new SourceError("not-found", `Anime3rb has no video for ${animeId} episode ${episodeId}`);
-    const page = await ctx.http.text(player, { headers: { Referer: `${SITE}/` } });
+    // vid3rb turns some addresses away; its player still plays in the viewer's own browser
+    const refused = new Set(["rate-limited", "blocked", "network", "timeout"]);
+    const page = await ctx.http.text(player, { headers: { Referer: `${SITE}/` }, retries: 0 }).catch((e: unknown) => {
+      if (refused.has(String((e as { kind?: string })?.kind))) return null;
+      throw e;
+    });
+    if (page === null) return [{ name: "Anime3rb", url: player, kind: "embed", audio: "sub", lang: "ar" }];
     type Src = { src?: string; label?: string; res?: string };
     const sources = [...page.matchAll(/\{[^{}]*"src"\s*:\s*"[^"]*"[^{}]*\}/g)].flatMap((m): Src[] => {
       try {
@@ -293,7 +299,7 @@ const anime3rb = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.anime3rb",
   name: "Anime3rb",
-  version: "1.0.2",
+  version: "1.0.3",
   app: "anisto",
   sources: [anime3rb],
 });

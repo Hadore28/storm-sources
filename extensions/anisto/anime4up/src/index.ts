@@ -210,27 +210,48 @@ const anime4up = defineAnimeSource({
   },
 
   async servers(ctx, _animeId, episodeId) {
-    const doc = await ctx.http.doc(path(ctx, "episode", episodeId));
-    const out: VideoServer[] = doc.all("#episode-servers li[data-watch]").flatMap((li): VideoServer[] => {
-      const url = li.href("data-watch");
-      if (!url) return [];
-      const quality = clean(li.one(".quality")?.text());
-      return [{ name: clean(li.one(".watch-server-name")?.text()) || new URL(url).host, url, kind: "embed", quality: quality === "متعدد الجودات" ? undefined : quality || undefined, audio: "sub", lang: "ar" }];
-    });
-    for (const row of doc.all("#download tr")) {
-      const url = row.one("td.td-link a")?.href();
-      if (!url) continue;
-      const q = clean(row.one(".td-quality")?.text());
-      out.push({ name: clean(row.one(".server-name")?.text()) || new URL(url).host, url, kind: "embed", quality: q.match(/FHD|HD|SD/i)?.[0].toUpperCase() ?? (q || undefined), download: true });
-    }
-    return withDirect(ctx, out, `${site(ctx)}/`);
+    const page = path(ctx, "episode", episodeId);
+    const html = await ctx.http.text(page);
+    const doc = ctx.html(html, page);
+    // servers are 64-character codes the page swaps for the real link with a POST to itself
+    const ep = html.match(/const episodeId = (\d+)/)?.[1] ?? html.match(/postid-(\d+)/)?.[1];
+    const HASH = /^[a-f0-9]{64}$/;
+    const swap = async (kind: "watch" | "download", id: string): Promise<string | undefined> => {
+      if (!HASH.test(id)) return /^https?:\/\//.test(id) ? id : undefined;
+      if (!ep) return undefined;
+      const res = await ctx.http
+        .request("POST", page, { query: { a4sl_media: "1" }, form: { ep, kind, id }, headers: { Accept: "application/json", Origin: site(ctx), Referer: page }, redirect: "manual" })
+        .catch(() => null);
+      if (!res) return undefined;
+      if (kind === "download") return res.headers.location || undefined;
+      const play = res.status === 200 ? ((await res.json<{ play?: string }>().catch(() => null))?.play ?? "") : "";
+      return /^https?:\/\//.test(play) ? play : undefined;
+    };
+    const watch = await Promise.all(
+      doc.all("#episode-servers li[data-watch]").map(async (li): Promise<VideoServer | null> => {
+        const url = await swap("watch", li.attr("data-watch") ?? "");
+        if (!url) return null;
+        const quality = clean(li.one(".quality")?.text());
+        return { name: clean(li.one(".watch-server-name")?.text()) || new URL(url).host, url, kind: "embed", quality: quality === "متعدد الجودات" ? undefined : quality || undefined, audio: "sub", lang: "ar" };
+      }),
+    );
+    const downloads = await Promise.all(
+      doc.all("#download tr").map(async (row): Promise<VideoServer | null> => {
+        const a = row.one("td.td-link a");
+        const url = await swap("download", a?.attr("data-a4sl-download") ?? a?.href() ?? "");
+        if (!url) return null;
+        const q = clean(row.one(".td-quality")?.text());
+        return { name: clean(row.one(".server-name")?.text()) || new URL(url).host, url, kind: "embed", quality: q.match(/FHD|HD|SD/i)?.[0].toUpperCase() ?? (q || undefined), download: true };
+      }),
+    );
+    return withDirect(ctx, [...watch, ...downloads].filter((s): s is VideoServer => !!s), `${site(ctx)}/`);
   },
 });
 
 export default defineExtension({
   pkg: "storm.anisto.anime4up",
   name: "Anime4up",
-  version: "1.0.16",
+  version: "1.0.17",
   app: "anisto",
   sources: [anime4up],
 });

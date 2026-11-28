@@ -134,8 +134,10 @@ const slayer = defineAnimeSource({
         // it used to list copies on other hosts; now it often is the video itself, so only the first bytes are read
         const url = u.episode_url.replace(/\\/g, "%5C");
         const head = await ctx.http
-          .request("GET", u.episode_url, { headers: { "User-Agent": "okhttp/4.9.1", Range: "bytes=0-2047" }, retries: 0, timeoutMs: 15_000, unlimited: true })
+          .request("GET", u.episode_url, { headers: { "User-Agent": "okhttp/4.9.1", Range: "bytes=0-2047" }, retries: 0, timeoutMs: 8_000, unlimited: true })
           .catch(() => undefined);
+        // no answer at all: the host is down, and a server that never plays is worse than none
+        if (!head) continue;
         const text = head && head.status < 400 ? await head.text() : "";
         let copies: unknown = null;
         try {
@@ -164,7 +166,7 @@ const slayer = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.slayer",
   name: "AnimeSlayer",
-  version: "1.0.16",
+  version: "1.0.17",
   app: "anisto",
   sources: [slayer],
 });
