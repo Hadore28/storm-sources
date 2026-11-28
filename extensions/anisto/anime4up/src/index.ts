@@ -27,6 +27,7 @@ import {
 import { withDirect } from "../../../players";
 
 const DEFAULT_SITE = "https://w1.anime4up.rest";
+const LOCKERS = /mega\.nz|mediafire|gofile|workupload|drive\.google|1fichier|pixeldrain/i;
 const L = (en: string, ar: string): Text => ({ en, ar });
 
 const GENRES = [
@@ -117,7 +118,7 @@ const anime4up = defineAnimeSource({
   name: "Anime4up",
   lang: "ar",
   baseUrl: DEFAULT_SITE,
-  rateLimit: { requests: 3, perMs: 1000 },
+  rateLimit: { requests: 6, perMs: 1000 },
   cache: { episodes: 20 * 60_000 },
   settings: [
     {
@@ -238,6 +239,8 @@ const anime4up = defineAnimeSource({
     const downloads = await Promise.all(
       doc.all("#download tr").map(async (row): Promise<VideoServer | null> => {
         const a = row.one("td.td-link a");
+        // file lockers play nothing in a frame, and each link costs a request to the site
+        if (LOCKERS.test(clean(row.one(".server-name")?.text()))) return null;
         const url = await swap("download", a?.attr("data-a4sl-download") ?? a?.href() ?? "");
         if (!url) return null;
         const q = clean(row.one(".td-quality")?.text());
@@ -251,7 +254,7 @@ const anime4up = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.anime4up",
   name: "Anime4up",
-  version: "1.0.17",
+  version: "1.0.18",
   app: "anisto",
   sources: [anime4up],
 });
