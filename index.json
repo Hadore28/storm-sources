@@ -1,16 +1,16 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-11-27T12:34:13.231Z",
+  "generatedAt": "2026-11-28T12:21:49.791Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
       "name": "Anime3rb",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anime3rb-1.0.2.js",
-      "sha256": "29075f717d2dc90f2d0aa2a1767cc13a5f3a775c6397dd1bd2120781fbd84d86",
-      "size": 19066,
+      "file": "extensions/storm.anisto.anime3rb-1.0.3.js",
+      "sha256": "59ead0c2a8a0b56b35ad2fba9d6b49fe859f78678c60e03cd6527eece551caa0",
+      "size": 19305,
       "sources": [
         {
           "id": "anime3rb",
@@ -23,11 +23,11 @@
     {
       "pkg": "storm.anisto.anime4up",
       "name": "Anime4up",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anime4up-1.0.16.js",
-      "sha256": "acbacc11ec74684e9c53760de24d272b80a0ba8bef78afd14ccec2e78c29e8f7",
-      "size": 40168,
+      "file": "extensions/storm.anisto.anime4up-1.0.17.js",
+      "sha256": "663e87822477f651659f988500038bc38d3929490329873f741b7bcb62ab738c",
+      "size": 40954,
       "sources": [
         {
           "id": "anime4up",
@@ -74,11 +74,11 @@
     {
       "pkg": "storm.anisto.slayer",
       "name": "AnimeSlayer",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "app": "anisto",
-      "file": "extensions/storm.anisto.slayer-1.0.16.js",
-      "sha256": "754d633c923a1b5f5e03f625f936ed8e070e26f1a327c41b81f44c758f77ba3f",
-      "size": 33587,
+      "file": "extensions/storm.anisto.slayer-1.0.17.js",
+      "sha256": "5f2baf74c9837b810fdf5a628ba98bf511c88c0b6b75c8e35ca224a5176508c5",
+      "size": 33608,
       "sources": [
         {
           "id": "slayer",
