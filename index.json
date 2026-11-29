@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-11-28T12:36:01.541Z",
+  "generatedAt": "2026-11-29T18:56:55.326Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -23,11 +23,11 @@
     {
       "pkg": "storm.anisto.anime4up",
       "name": "Anime4up",
-      "version": "1.0.18",
+      "version": "1.0.19",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anime4up-1.0.18.js",
-      "sha256": "d538e424bfbeab3e73e5b82ef8b8293fd0ddce91f4bfbd6b04a43df1193bb925",
-      "size": 41108,
+      "file": "extensions/storm.anisto.anime4up-1.0.19.js",
+      "sha256": "ba648d78b7276a89a57fb6aac8477cae3d8baf4600573cbbb07d4312091126d9",
+      "size": 41419,
       "sources": [
         {
           "id": "anime4up",
@@ -35,16 +35,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.anisto.anitaku",
       "name": "AniTaku",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anitaku-1.0.16.js",
-      "sha256": "6aa3797f34d9d9a3f49b484b7236aada62553211b8c55b81b0f75fb0b0fc3ff2",
-      "size": 33027,
+      "file": "extensions/storm.anisto.anitaku-1.0.17.js",
+      "sha256": "ae7dbec1e509e281ea7fc3b314e9cb07c1049a68647ae182fcb8ed077c431576",
+      "size": 33338,
       "sources": [
         {
           "id": "anitaku",
@@ -52,16 +52,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.anisto.okanime",
       "name": "OkAnime",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "app": "anisto",
-      "file": "extensions/storm.anisto.okanime-1.0.3.js",
-      "sha256": "baa549ff52ae434c7fdf4570f0b0fde0fa9f3b5a3fb5e403fe5020e6c8d86595",
-      "size": 32657,
+      "file": "extensions/storm.anisto.okanime-1.0.4.js",
+      "sha256": "614a54d4a3ba71c451ef3c9cfb3158c43bc0cb1dc00abf74798552cd1d6ad6bc",
+      "size": 32968,
       "sources": [
         {
           "id": "okanime",
@@ -69,16 +69,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- OkAnime: Arabic anime, with its servers playing in storm's own player where the host allows it."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.anisto.slayer",
       "name": "AnimeSlayer",
-      "version": "1.0.17",
+      "version": "1.0.18",
       "app": "anisto",
-      "file": "extensions/storm.anisto.slayer-1.0.17.js",
-      "sha256": "5f2baf74c9837b810fdf5a628ba98bf511c88c0b6b75c8e35ca224a5176508c5",
-      "size": 33608,
+      "file": "extensions/storm.anisto.slayer-1.0.18.js",
+      "sha256": "ec469d4ba688c2cf24fdf88d3084c9121fb12a33ed39e09fe31fb3d9ffadc94f",
+      "size": 33919,
       "sources": [
         {
           "id": "slayer",
@@ -86,16 +86,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.anisto.witanime",
       "name": "WitAnime",
-      "version": "1.0.18",
+      "version": "1.0.19",
       "app": "anisto",
-      "file": "extensions/storm.anisto.witanime-1.0.18.js",
-      "sha256": "7ce1a26100f935261cc39250a784f6714f38f8972a57626155794e36da74bb18",
-      "size": 40961,
+      "file": "extensions/storm.anisto.witanime-1.0.19.js",
+      "sha256": "63fb4075f73288d38c4c3f19d8033c340f0bcab3ed99a5b895dfde64ad5326df",
+      "size": 41272,
       "sources": [
         {
           "id": "witanime",
@@ -103,16 +103,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.anisto.witcher",
       "name": "AnimeWitcher",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "app": "anisto",
-      "file": "extensions/storm.anisto.witcher-1.0.13.js",
-      "sha256": "13d77275dd77483f2e6bc1b18386b66b35529986e74767ee50b38a9994474c8d",
-      "size": 34292,
+      "file": "extensions/storm.anisto.witcher-1.0.14.js",
+      "sha256": "7ba878052a7d901c04cab2fc41c54728b5b1b03f621646e5a1193e221d5cc69c",
+      "size": 34603,
       "sources": [
         {
           "id": "witcher",
@@ -120,7 +120,7 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.booksto.foulabook",
@@ -1121,11 +1121,11 @@
     {
       "pkg": "storm.movisto.arabseed",
       "name": "ArabSeed",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "app": "movisto",
-      "file": "extensions/storm.movisto.arabseed-1.0.3.js",
-      "sha256": "c0388d3417d20253e65021e74029edb4c554dde797038520f6c15c888c70a923",
-      "size": 35271,
+      "file": "extensions/storm.movisto.arabseed-1.0.4.js",
+      "sha256": "5cdf222bc8ec3e9dc2866ac603c37571a96a44387c6a7742402285fb461f0c1a",
+      "size": 35582,
       "sources": [
         {
           "id": "arabseed",
@@ -1133,16 +1133,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- ArabSeed: Arabic and foreign films and series, every quality, with its own direct server."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.movisto.asia2tv",
       "name": "Asia2TV",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "app": "movisto",
-      "file": "extensions/storm.movisto.asia2tv-1.0.3.js",
-      "sha256": "e1442d87f595763f252ad4cad44778dbed52c3cccd807c3582ba0881516004c4",
-      "size": 32140,
+      "file": "extensions/storm.movisto.asia2tv-1.0.4.js",
+      "sha256": "aad1f418790256e5424e309775db572d1c13137315b004c1aa3b114f14fc18fb",
+      "size": 32451,
       "sources": [
         {
           "id": "asia2tv",
@@ -1150,16 +1150,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Asia2TV: Korean, Chinese, Japanese and Thai dramas and films with Arabic subtitles."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.movisto.egybest",
       "name": "EgyBest",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "app": "movisto",
-      "file": "extensions/storm.movisto.egybest-1.0.10.js",
-      "sha256": "33cc650a99ab05f2810f99514989c635888b2a7fa5b8f4cd12da35ddeee298c8",
-      "size": 34482,
+      "file": "extensions/storm.movisto.egybest-1.0.11.js",
+      "sha256": "2196b5036603ddb6b1f146482df36259d3e72d36f2b23a87af2a2274228e46c7",
+      "size": 34793,
       "sources": [
         {
           "id": "egybest",
@@ -1167,16 +1167,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.movisto.egydead",
       "name": "EgyDead",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "app": "movisto",
-      "file": "extensions/storm.movisto.egydead-1.0.11.js",
-      "sha256": "3290a7ef04d1a241b1fb8eddbee87409bb684144eba705a55b914280006b57e9",
-      "size": 37992,
+      "file": "extensions/storm.movisto.egydead-1.0.12.js",
+      "sha256": "1213286d188cebc8b70c508a54f71c8e8b2f9a8c389e4ea0b3c273763b393b76",
+      "size": 38303,
       "sources": [
         {
           "id": "egydead",
@@ -1184,16 +1184,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.movisto.topcinema",
       "name": "TopCinema",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "app": "movisto",
-      "file": "extensions/storm.movisto.topcinema-1.0.10.js",
-      "sha256": "3cbf8cb97fe33bda142b31957841de5f7de23659967f6bd9cf21b311047ad552",
-      "size": 38012,
+      "file": "extensions/storm.movisto.topcinema-1.0.11.js",
+      "sha256": "c01933aa69c8c1234a4ef195a346a8289ae3a9f22b57afa704357fd82e8d7626",
+      "size": 38323,
       "sources": [
         {
           "id": "topcinema",
@@ -1201,7 +1201,7 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.novelsto.arnovel",
@@ -1254,11 +1254,11 @@
     {
       "pkg": "storm.studysto.edson",
       "name": "Edson",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "app": "studysto",
-      "file": "extensions/storm.studysto.edson-1.0.16.js",
-      "sha256": "5c58b27a9b01bee07446dd0d5b91b9d0e46db6dfb64a842f65dcde71eaaa813a",
-      "size": 33486,
+      "file": "extensions/storm.studysto.edson-1.0.17.js",
+      "sha256": "500b7eeed698452616f91554af9feaff84f08fc149ae4f8621c11438555cd4b7",
+      "size": 33797,
       "sources": [
         {
           "id": "edson",
@@ -1266,16 +1266,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.studysto.eduiraq",
       "name": "EduIraq",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "app": "studysto",
-      "file": "extensions/storm.studysto.eduiraq-1.0.16.js",
-      "sha256": "95a8f8641f10a76df0d0ddb4d2aee639921ab51ac4cd7d0ec354e772326bc310",
-      "size": 103477,
+      "file": "extensions/storm.studysto.eduiraq-1.0.17.js",
+      "sha256": "513e89bf006338c79075dbf33528e63bf5e661c58b728100c0b8aa908056d55c",
+      "size": 103788,
       "sources": [
         {
           "id": "eduiraq",
@@ -1283,16 +1283,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.studysto.manarast",
       "name": "منارة ST",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "app": "studysto",
-      "file": "extensions/storm.studysto.manarast-1.0.16.js",
-      "sha256": "159fd76c839dad483484f373aa66d3f34fc0c4afd47b63b3bd89be7acc25ef44",
-      "size": 34656,
+      "file": "extensions/storm.studysto.manarast-1.0.17.js",
+      "sha256": "3589579a565361fd25b4795f03e413db8b1d18d18271ff0c83a61b0614b7e3a7",
+      "size": 34967,
       "sources": [
         {
           "id": "manara-st",
@@ -1300,7 +1300,7 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- More hosts play in storm's own player: SoraPlay, VidYard, CDA, Rumble, Blogger, Google Drive, Kwik and Sibnet, with more Streamwish and Filemoon domains."
+      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.tvsto.arabic",
