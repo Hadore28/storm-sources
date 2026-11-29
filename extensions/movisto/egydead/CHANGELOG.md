@@ -1,3 +1,7 @@
+## 1.0.12
+
+- Sendvid servers play in storm's own player.
+
 ## 1.0.11
 
 - Megamax servers open into every copy they hold, each one its own server.

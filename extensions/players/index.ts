@@ -232,6 +232,13 @@ const streamtape: Extractor = async (ctx, url) => {
   return cdn && /^https?:\/\//.test(cdn) ? [{ url: cdn, kind: "mp4", referer: `${site}/` }] : [];
 };
 
+// Sendvid's player script names the signed file
+const sendvid: Extractor = async (ctx, url) => {
+  const html = await (await page(ctx, url)).text();
+  const file = /video_source\s*=\s*"(https?:\/\/[^"]+)"/.exec(html)?.[1];
+  return file ? [{ url: unescape(file), kind: kindOf(file), referer: "https://sendvid.com/" }] : [];
+};
+
 // MediaFire file pages carry the file's direct address on their download button.
 const mediafire: Extractor = async (ctx, url) => {
   const res = await page(ctx, url);
@@ -499,6 +506,7 @@ const HOSTS: { name: string; match: RegExp; get: Extractor }[] = [
   { name: "Megamax", match: /^https?:\/\/(www\.)?(megamax\.me|share4max\.com)\/(iframe|e|d|f|download)\//, get: megamax },
   { name: "Lulu", match: /^https?:\/\/(www\.)?(luluvdo|lulustream|luluvid|lulu)\.[a-z]+\/(e|d|v)\//i, get: lulu },
   { name: "Dailymotion", match: /^https?:\/\/(www\.)?(dailymotion\.com\/(embed\/)?video\/|dailymotion\.com\/player|geo\.dailymotion\.com\/player|dai\.ly\/)/i, get: dailymotion },
+  { name: "Sendvid", match: /^https?:\/\/(www\.)?sendvid\.com\/(embed\/)?[a-z0-9]+/i, get: sendvid },
   { name: "MediaFire", match: /^https?:\/\/(www\.)?mediafire\.com\/file\//, get: mediafire },
   { name: "Firestream", match: /^https?:\/\/(www\.)?firestream\.to\/(d|e|v|embed)\/[\w-]+/i, get: firestream },
   { name: "Pixeldrain", match: /^https?:\/\/(www\.)?pixeldrain\.com\/(u|api\/file)\//, get: pixeldrain },
