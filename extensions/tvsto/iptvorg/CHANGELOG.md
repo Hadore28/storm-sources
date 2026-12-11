@@ -1,3 +1,7 @@
+## 1.0.3
+
+- Arabic and English channels only, by the language of their feeds (or their country when no feed names one). Streams that belong to no known channel are left out.
+
 ## 1.0.1
 
 - Leaves out restreams of paid channels (beIN, SSC, OSN) that slipped into the catalog.

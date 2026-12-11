@@ -1,3 +1,7 @@
+## 1.0.4
+
+- Arabic and English channels only: Arab countries, the UK, the US, Canada, Australia, Ireland and New Zealand, and the playlist's (AR) and (EN) groups.
+
 ## 1.0.3
 
 - A stream listed under two channel names now plays on both.

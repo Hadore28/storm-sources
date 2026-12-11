@@ -70,6 +70,12 @@ export function countryLabel(code: string): Text {
   return flag ? L(`${flag} ${en}`, `${flag} ${ar}`) : L(en, ar);
 }
 
+// storm carries Arabic and English channels only: the Arab League and the main English-speaking countries
+export const AR_EN_COUNTRIES = new Set([
+  "AE", "BH", "DJ", "DZ", "EG", "IQ", "JO", "KM", "KW", "LB", "LY", "MA", "MR", "OM", "PS", "QA", "SA", "SD", "SO", "SY", "TN", "YE",
+  "US", "GB", "UK", "CA", "AU", "IE", "NZ",
+]);
+
 /** The country in an iptv-org id like "AlJazeera.qa" or "2M.ma@SD". */
 export const countryOfId = (id: string) => /\.([a-z]{2})(?:@|$)/.exec(id)?.[1]?.toUpperCase();
 

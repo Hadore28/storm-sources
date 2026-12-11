@@ -11,6 +11,8 @@ interface Options {
   playlists: string[];
   /** groups that are countries in this playlist, not categories */
   groupsAreCountries?: boolean;
+  /** which channels to carry, by country code and playlist group */
+  keep?: (country: string | undefined, group: string | undefined) => boolean;
 }
 
 interface Rec extends ChannelSummary {
@@ -32,6 +34,7 @@ export function m3uSource(o: Options): TvSource {
       if (!name) continue;
       // a feed without a channel id joins the channel of the same name
       const tvg = e.tvgId?.split("@")[0];
+      if (o.keep && !o.keep(e.country || (tvg ? countryOfId(tvg) : undefined), e.group)) continue;
       const key = fold(name);
       const id = tvg?.replace(/[^\w.-]/g, "") || byName.get(key) || `u-${shortId(tvg || key)}`;
       if (!byName.has(key)) byName.set(key, id);

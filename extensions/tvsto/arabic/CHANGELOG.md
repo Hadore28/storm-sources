@@ -1,3 +1,7 @@
+## 1.2.2
+
+- Built with the shared playlist code's new channel filter; nothing changes for viewers.
+
 ## 1.2.1
 
 - A stream listed under two channel names now plays on both (MBC 3 had lost its working feed to MBC 3 USA).

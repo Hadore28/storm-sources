@@ -1,8 +1,9 @@
 // IPTV-org: the big public catalog of free-to-air channels, published as static JSON.
-// streams.json holds the feeds, channels.json the names, countries and categories, logos.json the logos.
+// streams.json holds the feeds, channels.json the names, countries and categories, logos.json the logos,
+// feeds.json each feed's languages. storm keeps the Arabic and English channels.
 
 import { SourceError, clean, defineExtension, defineTvSource, type ChannelSummary, type Context } from "@storm-sources/sdk";
-import { L, unwanted, channelFilters, feedServers, filterChannels, memo, paged, shortId, type Feed } from "../../shared";
+import { AR_EN_COUNTRIES, L, unwanted, channelFilters, feedServers, filterChannels, memo, paged, type Feed } from "../../shared";
 
 const API = "https://iptv-org.github.io/api";
 
@@ -24,6 +25,10 @@ interface Channel {
   closed?: string | null;
   website?: string | null;
 }
+interface FeedInfo {
+  channel: string;
+  languages?: string[];
+}
 interface Logo {
   channel: string;
   feed: string | null;
@@ -38,33 +43,49 @@ interface Rec extends ChannelSummary {
 
 const catalog = memo(6 * 3_600_000, async (ctx: Context) => {
   const get = <T>(file: string) => ctx.http.json<T>(`${API}/${file}`, { timeoutMs: 60_000, cacheMs: 6 * 3_600_000 });
-  const [streams, channels, logos] = await Promise.all([get<Stream[]>("streams.json"), get<Channel[]>("channels.json"), get<Logo[]>("logos.json").catch(() => [] as Logo[])]);
+  const [streams, channels, logos, feeds] = await Promise.all([
+    get<Stream[]>("streams.json"),
+    get<Channel[]>("channels.json"),
+    get<Logo[]>("logos.json").catch(() => [] as Logo[]),
+    get<FeedInfo[]>("feeds.json").catch(() => [] as FeedInfo[]),
+  ]);
   const byChannel = new Map(channels.map((c) => [c.id, c]));
   const logo = new Map<string, string>();
   for (const l of logos) if (l.channel && (!logo.has(l.channel) || !l.feed)) logo.set(l.channel, l.url);
+  const languages = new Map<string, Set<string>>();
+  for (const f of feeds) {
+    let set = languages.get(f.channel);
+    if (!set) languages.set(f.channel, (set = new Set()));
+    for (const l of f.languages ?? []) set.add(l);
+  }
+  // by the feeds' languages, or by country when no feed names one
+  const wanted = (ch: Channel) => {
+    const langs = languages.get(ch.id);
+    return langs?.size ? langs.has("ara") || langs.has("eng") : !!ch.country && AR_EN_COUNTRIES.has(ch.country);
+  };
 
   const recs = new Map<string, Rec>();
   for (const s of streams) {
     if (!s.url) continue;
+    // a stream with no channel has no known language
     const ch = s.channel ? byChannel.get(s.channel) : undefined;
-    if (unwanted(s.url, ch?.name ?? s.title)) continue;
-    if (ch?.is_nsfw || ch?.categories?.includes("xxx") || ch?.closed) continue;
-    const id = ch?.id ?? `u-${shortId(s.url)}`;
-    let rec = recs.get(id);
+    if (!ch || !wanted(ch) || unwanted(s.url, ch.name)) continue;
+    if (ch.is_nsfw || ch.categories?.includes("xxx") || ch.closed) continue;
+    let rec = recs.get(ch.id);
     if (!rec) {
-      const title = clean(ch?.name ?? s.title.replace(/\(\d{3,4}p\)|\[[^\]]*\]/g, ""));
+      const title = clean(ch.name);
       if (!title) continue;
       rec = {
-        id,
+        id: ch.id,
         title,
-        names: [title, ...(ch?.alt_names ?? [])].join(" "),
-        cover: (ch && logo.get(ch.id)) || undefined,
-        country: ch?.country && /^[A-Z]{2}$/.test(ch.country) ? ch.country : undefined,
-        categories: ch?.categories ?? [],
-        website: ch?.website ?? undefined,
+        names: [title, ...(ch.alt_names ?? [])].join(" "),
+        cover: logo.get(ch.id) || undefined,
+        country: ch.country && /^[A-Z]{2}$/.test(ch.country) ? ch.country : undefined,
+        categories: ch.categories ?? [],
+        website: ch.website ?? undefined,
         feeds: [],
       };
-      recs.set(id, rec);
+      recs.set(ch.id, rec);
     }
     rec.feeds.push({ url: s.url, quality: s.quality ?? undefined, referrer: s.referrer ?? undefined, userAgent: s.user_agent ?? undefined });
   }
@@ -109,7 +130,7 @@ const iptvorg = defineTvSource({
 export default defineExtension({
   pkg: "storm.tvsto.iptvorg",
   name: "IPTV-org",
-  version: "1.0.2",
+  version: "1.0.3",
   app: "tvsto",
   sources: [iptvorg],
 });
