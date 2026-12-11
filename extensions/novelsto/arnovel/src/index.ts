@@ -102,6 +102,7 @@ const arnovel = defineNovelSource({
   lang: "ar",
   baseUrl: SITE,
   rateLimit: { requests: 2, perMs: 1000 },
+  cache: { chapters: 30 * 60_000 },
   listings: [
     { id: "latest", label: L("Latest updates", "آخر التحديثات"), filters: true },
     { id: "popular", label: L("Most viewed", "الأكثر مشاهدة"), filters: true },
@@ -152,7 +153,9 @@ const arnovel = defineNovelSource({
     const html = await ctx.http.text(`${novelUrl(id)}ajax/chapters/`, {
       method: "POST",
       headers: { "X-Requested-With": "XMLHttpRequest", Referer: novelUrl(id) },
-      retries: 1,
+      // long novels send every chapter at once and can take half a minute; a retry only doubles the wait
+      timeoutMs: 40_000,
+      retries: 0,
     });
     const doc = ctx.html(html, SITE);
     return doc.all("li.wp-manga-chapter").flatMap((li): Chapter[] => {
@@ -186,7 +189,7 @@ const arnovel = defineNovelSource({
 export default defineExtension({
   pkg: "storm.novelsto.arnovel",
   name: "Ar-Novel",
-  version: "1.0.0",
+  version: "1.0.1",
   app: "novelsto",
   sources: [arnovel],
 });
