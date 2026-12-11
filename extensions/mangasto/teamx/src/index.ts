@@ -1,4 +1,4 @@
-// Team X (olympustaff.com) — an Arabic scanlation site, read from its HTML pages.
+// Team X (fareeqx.com, before that olympustaff.com) — an Arabic scanlation site, read from its HTML pages.
 
 import {
   SourceError,
@@ -22,7 +22,7 @@ import {
   type Text,
 } from "@storm-sources/sdk";
 
-const SITE = "https://olympustaff.com";
+const SITE = "https://fareeqx.com";
 // Long series run to a hundred pages of chapters; past this the site is asked too much.
 const MAX_CHAPTER_PAGES = 120;
 
@@ -196,7 +196,7 @@ const teamx = defineSource({
   },
 
   resolveUrl(url) {
-    const m = url.match(/olympustaff\.com\/series\/([^/?#]+)(?:\/([^/?#]+))?/);
+    const m = url.match(/(?:fareeqx|olympustaff)\.com\/series\/([^/?#]+)(?:\/([^/?#]+))?/);
     return m ? { mangaId: m[1], chapterId: m[2] } : null;
   },
 });
@@ -204,7 +204,7 @@ const teamx = defineSource({
 export default defineExtension({
   pkg: "storm.mangasto.teamx",
   name: "Team X",
-  version: "1.0.1",
+  version: "1.0.2",
   app: "mangasto",
   sources: [teamx],
 });
