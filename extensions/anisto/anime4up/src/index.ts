@@ -26,7 +26,7 @@ import {
 } from "@storm-sources/sdk";
 import { withDirect } from "../../../players";
 
-const DEFAULT_SITE = "https://w1.anime4up.rest";
+const DEFAULT_SITE = "https://animee4up.com";
 const LOCKERS = /mega\.nz|mediafire|gofile|workupload|drive\.google|1fichier|pixeldrain/i;
 const L = (en: string, ar: string): Text => ({ en, ar });
 
@@ -211,8 +211,12 @@ const anime4up = defineAnimeSource({
   },
 
   async servers(ctx, _animeId, episodeId) {
-    const page = path(ctx, "episode", episodeId);
-    const html = await ctx.http.text(page);
+    const first = await ctx.http.request("GET", path(ctx, "episode", episodeId));
+    if (first.status >= 400) throw new SourceError(first.status === 404 ? "not-found" : "network", `Anime4up answered ${first.status}`);
+    const html = await first.text();
+    // the POST below must reach the address the site moved to, not the old one
+    const page = first.url;
+    const origin = new URL(page).origin;
     const doc = ctx.html(html, page);
     // servers are 64-character codes the page swaps for the real link with a POST to itself
     const ep = html.match(/const episodeId = (\d+)/)?.[1] ?? html.match(/postid-(\d+)/)?.[1];
@@ -221,7 +225,7 @@ const anime4up = defineAnimeSource({
       if (!HASH.test(id)) return /^https?:\/\//.test(id) ? id : undefined;
       if (!ep) return undefined;
       const res = await ctx.http
-        .request("POST", page, { query: { a4sl_media: "1" }, form: { ep, kind, id }, headers: { Accept: "application/json", Origin: site(ctx), Referer: page }, redirect: "manual" })
+        .request("POST", page, { query: { a4sl_media: "1" }, form: { ep, kind, id }, headers: { Accept: "application/json", Origin: origin, Referer: page }, redirect: "manual" })
         .catch(() => null);
       if (!res) return undefined;
       if (kind === "download") return res.headers.location || undefined;
@@ -247,14 +251,14 @@ const anime4up = defineAnimeSource({
         return { name: clean(row.one(".server-name")?.text()) || new URL(url).host, url, kind: "embed", quality: q.match(/FHD|HD|SD/i)?.[0].toUpperCase() ?? (q || undefined), download: true };
       }),
     );
-    return withDirect(ctx, [...watch, ...downloads].filter((s): s is VideoServer => !!s), `${site(ctx)}/`);
+    return withDirect(ctx, [...watch, ...downloads].filter((s): s is VideoServer => !!s), `${origin}/`);
   },
 });
 
 export default defineExtension({
   pkg: "storm.anisto.anime4up",
   name: "Anime4up",
-  version: "1.0.19",
+  version: "1.0.20",
   app: "anisto",
   sources: [anime4up],
 });

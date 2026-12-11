@@ -1,3 +1,7 @@
+## 1.0.20
+
+- Moved to animee4up.com. Servers play again: they are asked for at the address the site redirects to.
+
 ## 1.0.19
 
 - Sendvid servers play in storm's own player.
