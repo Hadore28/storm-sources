@@ -207,7 +207,8 @@ export function madara(site: MadaraSite): MangaSource {
       const slug = pathOf(id)[1];
       const at = path.indexOf(`/${slug}/`);
       const chapter = at >= 0 ? path.slice(at + slug.length + 2).replace(/\/+$/, "").replace(/\//g, "~") : "";
-      if (!chapter) return [];
+      // plugin and ajax links some sites print inside the list are not chapters
+      if (!chapter || /^(ajax|wp-[a-z]+|mu-plugins|feed)(~|$)/.test(chapter)) return [];
       const date = li.one("img:not(.thumb)")?.attr("alt") || li.one("span a")?.attr("title") || li.one(".chapter-release-date")?.text();
       return [{ id: chapter, number: chapterNumber(a.text()) ?? chapterNumber(chapter.replace("-", ".")), title: clean(a.text()) || undefined, lang: site.lang, date: siteDate(date), url: href }];
     });
@@ -327,7 +328,7 @@ export function madara(site: MadaraSite): MangaSource {
     async pages(ctx, id, chapter) {
       const path = [...pathOf(id), ...chapter.split("~")].map(encodeURIComponent).join("/");
       const doc = await ctx.http.doc(`${base(ctx)}/${path}/?style=list`);
-      if (doc.one("#chapter-protector-data")) throw new SourceError("unsupported", `${site.name} locks its chapter pages`);
+      if (doc.one("#chapter-protector-data, .madara-ip-canvas-stack")) throw new SourceError("unsupported", `${site.name} locks its chapter pages`);
       const urls = doc
         .all("div.page-break img, li.blocks-gallery-item img, .reading-content .text-left img, .reading-content img")
         .map(imageOf)

@@ -1,3 +1,8 @@
+## 1.0.2
+
+- Chapters a site draws in a protected canvas say they can only be read on the site, instead of opening empty.
+- Plugin and ajax links some sites print in the chapter list no longer show up as empty chapters.
+
 ## 1.0.1
 
 - Series and chapter ids no longer carry slashes, so every series opens.
