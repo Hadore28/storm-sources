@@ -202,10 +202,20 @@ const azora = defineSource({
     const c = res.chapter;
     if (!c) throw new SourceError("not-found", "Azora has no such chapter");
     if (c.isLocked || c.isAccessible === false) throw new SourceError("unsupported", "This chapter is paid on Azora");
-    return (c.images ?? [])
+    // now and then an image comes with an empty or relative address; one bad image shouldn't lose the chapter
+    const pages = (c.images ?? [])
       .slice()
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-      .map((i) => ({ url: i.url }));
+      .flatMap((i) => {
+        try {
+          const url = typeof i.url === "string" && i.url.trim() ? new URL(i.url.trim(), SITE).href : "";
+          return /^https?:\/\//.test(url) ? [{ url }] : [];
+        } catch {
+          return [];
+        }
+      });
+    if (!pages.length) throw new SourceError("not-found", "Azora has no pages for this chapter yet");
+    return pages;
   },
 
   resolveUrl(url) {
@@ -217,7 +227,7 @@ const azora = defineSource({
 export default defineExtension({
   pkg: "storm.mangasto.azora",
   name: "Azora",
-  version: "1.0.1",
+  version: "1.0.2",
   app: "mangasto",
   sources: [azora],
 });

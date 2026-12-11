@@ -1,3 +1,7 @@
+## 1.0.2
+
+- A chapter with an image missing its address still opens, without that image.
+
 ## 1.0.1
 
 - Built for SDK 2, which adds anime, film, novel and book sources; nothing changes for readers.
