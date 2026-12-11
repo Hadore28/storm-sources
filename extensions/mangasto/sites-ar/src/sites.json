@@ -1,17 +1,6 @@
 [
  {
   "theme": "madara",
-  "id": "anyonemanga",
-  "name": "Anyone Manga",
-  "lang": "ar",
-  "url": "https://anyonemanga.com",
-  "mirrors": [],
-  "mixed": false,
-  "chapters": "MangaAjax",
-  "noAjax": true
- },
- {
-  "theme": "madara",
   "id": "hizomanga",
   "name": "Hizo Manga",
   "lang": "ar",
@@ -26,15 +15,6 @@
   "name": "Manga Starz",
   "lang": "ar",
   "url": "https://starzmanga.org",
-  "mirrors": [],
-  "mixed": false
- },
- {
-  "theme": "madara",
-  "id": "mangalionz",
-  "name": "MangaLionz",
-  "lang": "ar",
-  "url": "https://manga-lionz.org",
   "mirrors": [],
   "mixed": false
  },
