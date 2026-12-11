@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-11-29T18:56:55.326Z",
+  "generatedAt": "2026-12-11T15:40:28.310Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -23,11 +23,11 @@
     {
       "pkg": "storm.anisto.anime4up",
       "name": "Anime4up",
-      "version": "1.0.19",
+      "version": "1.0.20",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anime4up-1.0.19.js",
-      "sha256": "ba648d78b7276a89a57fb6aac8477cae3d8baf4600573cbbb07d4312091126d9",
-      "size": 41419,
+      "file": "extensions/storm.anisto.anime4up-1.0.20.js",
+      "sha256": "26613fd6e66a68acb55ffa9493175d31cb6e92762fcfbe7928acf477f9755c51",
+      "size": 41602,
       "sources": [
         {
           "id": "anime4up",
@@ -35,16 +35,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.anisto.anitaku",
       "name": "AniTaku",
-      "version": "1.0.17",
+      "version": "1.0.18",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anitaku-1.0.17.js",
-      "sha256": "ae7dbec1e509e281ea7fc3b314e9cb07c1049a68647ae182fcb8ed077c431576",
-      "size": 33338,
+      "file": "extensions/storm.anisto.anitaku-1.0.18.js",
+      "sha256": "9ef8d288ede99cf7f4c0e1614f6655fa7ede558e24fa7850c3b127e4fc284e34",
+      "size": 34212,
       "sources": [
         {
           "id": "anitaku",
@@ -52,7 +52,7 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.anisto.okanime",
@@ -162,11 +162,11 @@
     {
       "pkg": "storm.mangasto.ares",
       "name": "Ares Manga",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "app": "mangasto",
-      "file": "extensions/storm.mangasto.ares-1.0.1.js",
-      "sha256": "b70dae56590f36fcf6a652a1564c8f8d33b6cd70d30a9cd68c0929dc0c21309e",
-      "size": 14649,
+      "file": "extensions/storm.mangasto.ares-1.0.2.js",
+      "sha256": "bd61afd749376145257e2a3a8df488423d438eedeb7b1c04b5dfaef39d97c859",
+      "size": 14673,
       "sources": [
         {
           "id": "ares",
@@ -175,16 +175,16 @@
           "icon": "https://fl-ares.com/apple-icon.png"
         }
       ],
-      "changelog": "- Latest updates, most voted, top rated and most chapters; genres you can include or exclude, type and status filters; details, chapters and pages.\n- Every genre on Ares can be filtered, including Shounen, Shoujo, Seinen, Josei and Doujinshi.\n- Novels are left out; early-access and paid chapters open on Ares.\n- Ares' search only matches Latin titles, so other words find nothing rather than everything."
+      "changelog": "- Built for SDK 2, which adds anime, film, novel and book sources; nothing changes for readers.\n- Genre names match storm's genres in a few more Arabic spellings."
     },
     {
       "pkg": "storm.mangasto.azora",
       "name": "Azora",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "app": "mangasto",
-      "file": "extensions/storm.mangasto.azora-1.0.1.js",
-      "sha256": "3657b858a1ded13cec159bac843a76b4dcf7c28b10e7caa44571f017e35fd377",
-      "size": 13963,
+      "file": "extensions/storm.mangasto.azora-1.0.2.js",
+      "sha256": "02eee6cf91d75ef7cb1f6b1da658ecd71caafdc75b96cbc010199b25bf739339",
+      "size": 14209,
       "sources": [
         {
           "id": "azora",
@@ -193,7 +193,7 @@
           "icon": "https://azorafly.com/apple-touch-icon.png"
         }
       ],
-      "changelog": "- Latest, most viewed, recently added and A–Z lists; genre, type and status filters; details, chapters and pages.\n- Novels are left out; paid chapters open on Azora.\n- Azora's search ignores words without Latin letters, so those find nothing rather than everything."
+      "changelog": "- Built for SDK 2, which adds anime, film, novel and book sources; nothing changes for readers.\n- Genre names match storm's genres in a few more Arabic spellings."
     },
     {
       "pkg": "storm.mangasto.lekmanga",
@@ -259,11 +259,11 @@
     {
       "pkg": "storm.mangasto.sites-all",
       "name": "Manga sites: Multiple languages",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-all-1.0.1.js",
-      "sha256": "a35914d94243d5dd6940c10a2f09fd4c82a7e7d7daf835d9057dd1130bfd0951",
-      "size": 24062,
+      "file": "extensions/storm.mangasto.sites-all-1.0.2.js",
+      "sha256": "acea32431696ebb89455c3de9eb72a543790ed256c04a21ec278041e31782e32",
+      "size": 24168,
       "sources": [
         {
           "id": "grabberzone",
@@ -272,23 +272,17 @@
           "rating": "safe"
         }
       ],
-      "changelog": "- 1 manga sites on the Madara theme, adult series hidden."
+      "changelog": "- Series and chapter ids no longer carry slashes, so every series opens."
     },
     {
       "pkg": "storm.mangasto.sites-ar",
       "name": "Manga sites: Arabic",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-ar-1.0.1.js",
-      "sha256": "5b05d988670f294b73f8b7da1a7e31317b3c705550ad5a4c4dfac8c5aff85367",
-      "size": 25128,
+      "file": "extensions/storm.mangasto.sites-ar-1.0.2.js",
+      "sha256": "a7269b790cdea934165370117797629c0fa3a7f51d216b0835fca81023303799",
+      "size": 24978,
       "sources": [
-        {
-          "id": "anyonemanga",
-          "name": "Anyone Manga",
-          "lang": "ar",
-          "rating": "safe"
-        },
         {
           "id": "hizomanga",
           "name": "Hizo Manga",
@@ -298,12 +292,6 @@
         {
           "id": "mangastarz",
           "name": "Manga Starz",
-          "lang": "ar",
-          "rating": "safe"
-        },
-        {
-          "id": "mangalionz",
-          "name": "MangaLionz",
           "lang": "ar",
           "rating": "safe"
         },
@@ -338,58 +326,22 @@
           "rating": "safe"
         }
       ],
-      "changelog": "- 9 manga sites on the Madara theme, adult series hidden."
+      "changelog": "- Series and chapter ids no longer carry slashes, so every series opens."
     },
     {
       "pkg": "storm.mangasto.sites-en",
       "name": "Manga sites: English",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-en-1.0.1.js",
-      "sha256": "53558eef65c70a7b9bdcb852a9a2f650059b954fbd59b7a7843bdce547cbd29e",
-      "size": 29537,
+      "file": "extensions/storm.mangasto.sites-en-1.0.2.js",
+      "sha256": "954514479d7bb8055918f41c9af6505c9e24c3429bf83bfb52f658ff7247b6ca",
+      "size": 26751,
       "sources": [
-        {
-          "id": "aquamanga",
-          "name": "Aqua Manga",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
-          "id": "boratscans",
-          "name": "Borat Scans",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
-          "id": "brainrotcomics",
-          "name": "BrainRotComics",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
-          "id": "bunmanga",
-          "name": "Bun Manga",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
-          "id": "cocomic",
-          "name": "Cocomic",
-          "lang": "en",
-          "rating": "suggestive"
-        },
         {
           "id": "decadencescans",
           "name": "Decadence Scans",
           "lang": "en",
           "rating": "suggestive"
-        },
-        {
-          "id": "dragontea",
-          "name": "DragonTea",
-          "lang": "en",
-          "rating": "safe"
         },
         {
           "id": "gakamangas",
@@ -406,12 +358,6 @@
         {
           "id": "hunlightcomics",
           "name": "Hunlight Comics",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
-          "id": "jinmangas",
-          "name": "Jinmangas",
           "lang": "en",
           "rating": "suggestive"
         },
@@ -452,12 +398,6 @@
           "rating": "suggestive"
         },
         {
-          "id": "linkmanga",
-          "name": "LinkManga",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
           "id": "lovesjanescans",
           "name": "Lovesjane Scans",
           "lang": "en",
@@ -468,18 +408,6 @@
           "name": "Manga Eclipse",
           "lang": "en",
           "rating": "safe"
-        },
-        {
-          "id": "mangagg",
-          "name": "MangaGG",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
-          "id": "mangaowlio",
-          "name": "MangaOwl.io (unoriginal)",
-          "lang": "en",
-          "rating": "suggestive"
         },
         {
           "id": "mangareadorg",
@@ -500,20 +428,8 @@
           "rating": "safe"
         },
         {
-          "id": "manhuahot",
-          "name": "ManhuaHot",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
           "id": "manhuanext",
           "name": "Manhuanext",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
-          "id": "manhuaus",
-          "name": "ManhuaUS",
           "lang": "en",
           "rating": "safe"
         },
@@ -530,62 +446,8 @@
           "rating": "safe"
         },
         {
-          "id": "manhwatop",
-          "name": "Manhwatop",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
-          "id": "s2manga",
-          "name": "S2Manga",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
-          "id": "setsuscans",
-          "name": "Setsu Scans",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
-          "id": "sleepytranslations",
-          "name": "Sleepy Translations",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
-          "id": "toongod",
-          "name": "ToonGod",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
-          "id": "toonily",
-          "name": "Toonily",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
-          "id": "toonizy",
-          "name": "Toonizy",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
           "id": "tritiniascans",
           "name": "TritiniaScans",
-          "lang": "en",
-          "rating": "safe"
-        },
-        {
-          "id": "webtoonxyz",
-          "name": "WebtoonXYZ",
-          "lang": "en",
-          "rating": "suggestive"
-        },
-        {
-          "id": "wuxiaworld",
-          "name": "WuxiaWorld",
           "lang": "en",
           "rating": "safe"
         },
@@ -594,513 +456,27 @@
           "name": "YakshaComics",
           "lang": "en",
           "rating": "safe"
-        },
-        {
-          "id": "yaoiscan",
-          "name": "YaoiScan",
-          "lang": "en",
-          "rating": "suggestive"
         }
       ],
-      "changelog": "- 42 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-es",
-      "name": "Manga sites: Spanish",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-es-1.0.1.js",
-      "sha256": "042f8112a3188e5678e37062013b8a42063f6b2df72c3c19f5382d5b4bd3d60e",
-      "size": 26460,
-      "sources": [
-        {
-          "id": "barmanga",
-          "name": "BarManga",
-          "lang": "es",
-          "rating": "suggestive"
-        },
-        {
-          "id": "begatranslation",
-          "name": "Bega Translation",
-          "lang": "es",
-          "rating": "suggestive"
-        },
-        {
-          "id": "dragontranslationorg",
-          "name": "DragonTranslation.org",
-          "lang": "es",
-          "rating": "suggestive"
-        },
-        {
-          "id": "hadesnofansub",
-          "name": "Hades no Fansub",
-          "lang": "es",
-          "rating": "suggestive"
-        },
-        {
-          "id": "houseofotakus",
-          "name": "House Of Otakus",
-          "lang": "es",
-          "rating": "suggestive"
-        },
-        {
-          "id": "infrafandub",
-          "name": "InfraFandub",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "inmortalscan",
-          "name": "Inmortal Scan",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "inventariooculto",
-          "name": "Inventario Oculto",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "kazokuden",
-          "name": "Kazoku Den",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "mangaromance",
-          "name": "Manga Romance",
-          "lang": "es",
-          "rating": "suggestive"
-        },
-        {
-          "id": "mangasnosekai",
-          "name": "Mangas No Sekai",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "manhwalatino",
-          "name": "Manhwa-Latino",
-          "lang": "es",
-          "rating": "suggestive"
-        },
-        {
-          "id": "marmota",
-          "name": "Marmota",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "monopolyscan",
-          "name": "Monopoly Scan",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "ragnarokscanlation",
-          "name": "Ragnarok Scanlation",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "richtoscan",
-          "name": "RichtoScan",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "taurusfansub",
-          "name": "Taurus Fansub",
-          "lang": "es",
-          "rating": "safe"
-        },
-        {
-          "id": "yurionline",
-          "name": "Yuri-Online",
-          "lang": "es",
-          "rating": "suggestive"
-        }
-      ],
-      "changelog": "- 18 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-fr",
-      "name": "Manga sites: French",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-fr-1.0.1.js",
-      "sha256": "111738c6012a6d570b42b4c5d55aea31f2e0f154c846baf1af8837c8d237c9fe",
-      "size": 24193,
-      "sources": [
-        {
-          "id": "mangascantrad",
-          "name": "Manga-Scantrad",
-          "lang": "fr",
-          "rating": "suggestive"
-        },
-        {
-          "id": "mangahubfr",
-          "name": "MangaHub.fr",
-          "lang": "fr",
-          "rating": "suggestive"
-        }
-      ],
-      "changelog": "- 2 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-id",
-      "name": "Manga sites: Indonesian",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-id-1.0.1.js",
-      "sha256": "8cb18fb9a028c7d8791ed576c1e2bd27be3f8c45f2d000be4c12aa797cb1cc01",
-      "size": 24075,
-      "sources": [
-        {
-          "id": "klikmanga",
-          "name": "KlikManga",
-          "lang": "id",
-          "rating": "safe"
-        }
-      ],
-      "changelog": "- 1 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-it",
-      "name": "Manga sites: Italian",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-it-1.0.1.js",
-      "sha256": "ea7ba4579e250c44751a92d23db645fa28d48521b137514afdb4642366031050",
-      "size": 24188,
-      "sources": [
-        {
-          "id": "animeshinigami",
-          "name": "AnimeShinigami",
-          "lang": "it",
-          "rating": "safe"
-        },
-        {
-          "id": "shinobiscans",
-          "name": "Shinobi Scans",
-          "lang": "it",
-          "rating": "safe"
-        }
-      ],
-      "changelog": "- 2 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-ja",
-      "name": "Manga sites: Japanese",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-ja-1.0.1.js",
-      "sha256": "6a94708d840551ef6cade1fba11b4aff246dc8d1229bf40a162ed951e8245d17",
-      "size": 24063,
-      "sources": [
-        {
-          "id": "kmansin09",
-          "name": "Kmansin09",
-          "lang": "ja",
-          "rating": "safe"
-        }
-      ],
-      "changelog": "- 1 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-ko",
-      "name": "Manga sites: Korean",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-ko-1.0.1.js",
-      "sha256": "c73ba8a27105289098b2574e479d1c9b92b28870380a49bf84453ad31cf8e87f",
-      "size": 24065,
-      "sources": [
-        {
-          "id": "goodtoon",
-          "name": "GoodToon",
-          "lang": "ko",
-          "rating": "suggestive"
-        }
-      ],
-      "changelog": "- 1 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-pt-br",
-      "name": "Manga sites: Portuguese (Brazil)",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-pt-br-1.0.1.js",
-      "sha256": "e34ccb317d91d0ad5b37ab8b3f9d7a8980071e3fe22b8957ba29ba26d2e7b19f",
-      "size": 25871,
-      "sources": [
-        {
-          "id": "amuy",
-          "name": "Amuy",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "arthurscan",
-          "name": "Arthur Scan",
-          "lang": "pt-BR",
-          "rating": "safe"
-        },
-        {
-          "id": "borutoexplorer",
-          "name": "Boruto Explorer",
-          "lang": "pt-BR",
-          "rating": "safe"
-        },
-        {
-          "id": "cafecomyaoi",
-          "name": "Café com Yaoi",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "flowermanga",
-          "name": "FlowerManga.net",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "hotcabaretscan",
-          "name": "Hot Cabaret Scan",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "mangalivreto",
-          "name": "Manga Livre.to",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "minitwoscan",
-          "name": "MiniTwo Scan",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "montetai",
-          "name": "Monte Tai",
-          "lang": "pt-BR",
-          "rating": "safe"
-        },
-        {
-          "id": "nebulosascan",
-          "name": "Nebulosa Scan",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "ninjascan",
-          "name": "Ninja Scan",
-          "lang": "pt-BR",
-          "rating": "safe"
-        },
-        {
-          "id": "nocturnesummer",
-          "name": "Nocturne Summer",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "yaoifanclub",
-          "name": "Yaoi Fan Club",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        },
-        {
-          "id": "yuriverso",
-          "name": "Yuri on Air",
-          "lang": "pt-BR",
-          "rating": "suggestive"
-        }
-      ],
-      "changelog": "- 14 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-th",
-      "name": "Manga sites: Thai",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-th-1.0.1.js",
-      "sha256": "99e1abe55084fa27c4beb9711cabdc1c2afcfe93d9977363528cc7b6d4e0029e",
-      "size": 24695,
-      "sources": [
-        {
-          "id": "doodmanga",
-          "name": "Doodmanga",
-          "lang": "th",
-          "rating": "safe"
-        },
-        {
-          "id": "mangalc",
-          "name": "Manga-Lc",
-          "lang": "th",
-          "rating": "suggestive"
-        },
-        {
-          "id": "mangaisekaithai",
-          "name": "MangaIsekaiThai",
-          "lang": "th",
-          "rating": "suggestive"
-        },
-        {
-          "id": "manhuabug",
-          "name": "ManhuaBug",
-          "lang": "th",
-          "rating": "safe"
-        },
-        {
-          "id": "manhuathai",
-          "name": "ManhuaThai",
-          "lang": "th",
-          "rating": "safe"
-        },
-        {
-          "id": "manhwabreakup",
-          "name": "ManhwaBreakup",
-          "lang": "th",
-          "rating": "safe"
-        }
-      ],
-      "changelog": "- 6 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-tr",
-      "name": "Manga sites: Turkish",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-tr-1.0.1.js",
-      "sha256": "4feb098f0500fa9dfa56449912808faeff5a3a319f99bd1a4b4d7494c29e9855",
-      "size": 25747,
-      "sources": [
-        {
-          "id": "anikiga",
-          "name": "Anikiga",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "diamondfansub",
-          "name": "DiamondFansub",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "hayalistic",
-          "name": "Hayalistic",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "mangatilkisi",
-          "name": "MangaTilkisi",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "mangawow",
-          "name": "MangaWOW",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "merlinmanga",
-          "name": "Merlin Manga",
-          "lang": "tr",
-          "rating": "suggestive"
-        },
-        {
-          "id": "milasub",
-          "name": "MilaSub",
-          "lang": "tr",
-          "rating": "suggestive"
-        },
-        {
-          "id": "niverafansub",
-          "name": "Nivera Fansub",
-          "lang": "tr",
-          "rating": "suggestive"
-        },
-        {
-          "id": "ruyamanga",
-          "name": "Rüya Manga",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "tarotscans",
-          "name": "Tarot Scans",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "tonizutoon",
-          "name": "TonizuToon",
-          "lang": "tr",
-          "rating": "suggestive"
-        },
-        {
-          "id": "tortugaceviri",
-          "name": "Tortuga Ceviri",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "turkcemangaoku",
-          "name": "Türkçe Manga Oku",
-          "lang": "tr",
-          "rating": "safe"
-        },
-        {
-          "id": "webtoonhatti",
-          "name": "Webtoon Hatti",
-          "lang": "tr",
-          "rating": "safe"
-        }
-      ],
-      "changelog": "- 14 manga sites on the Madara theme, adult series hidden."
-    },
-    {
-      "pkg": "storm.mangasto.sites-vi",
-      "name": "Manga sites: Vietnamese",
-      "version": "1.0.1",
-      "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-vi-1.0.1.js",
-      "sha256": "797e41f495ef4dcb4add6f68a8925a5bb2cdd51e11246ad0ba51094ce0ad41fa",
-      "size": 24088,
-      "sources": [
-        {
-          "id": "truyentuoitho",
-          "name": "TruyenTuoiTho",
-          "lang": "vi",
-          "rating": "safe"
-        }
-      ],
-      "changelog": "- 1 manga sites on the Madara theme, adult series hidden."
+      "changelog": "- Series and chapter ids no longer carry slashes, so every series opens."
     },
     {
       "pkg": "storm.mangasto.teamx",
       "name": "Team X",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "app": "mangasto",
-      "file": "extensions/storm.mangasto.teamx-1.0.1.js",
-      "sha256": "a2bdf716e64ecdad69c0a81f2f58615d77b4f167cae90690fb9a600d0bfdfc07",
-      "size": 17951,
+      "file": "extensions/storm.mangasto.teamx-1.0.2.js",
+      "sha256": "6949f3eed80730ab34b532d05eee7d82c7bf64f33882edd2c7d2d4e00ee88fb9",
+      "size": 17959,
       "sources": [
         {
           "id": "teamx",
           "name": "Team X",
           "lang": "ar",
-          "icon": "https://olympustaff.com/assets/images/favicon.png"
+          "icon": "https://fareeqx.com/assets/images/favicon.png"
         }
       ],
-      "changelog": "- Latest updates and the full catalogue with genre, type and status filters; search; details, every chapter page and pages."
+      "changelog": "- Built for SDK 2, which adds anime, film, novel and book sources; nothing changes for readers.\n- Genre names match storm's genres in a few more Arabic spellings."
     },
     {
       "pkg": "storm.movisto.akwam",
@@ -1155,11 +531,11 @@
     {
       "pkg": "storm.movisto.egybest",
       "name": "EgyBest",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "app": "movisto",
-      "file": "extensions/storm.movisto.egybest-1.0.11.js",
-      "sha256": "2196b5036603ddb6b1f146482df36259d3e72d36f2b23a87af2a2274228e46c7",
-      "size": 34793,
+      "file": "extensions/storm.movisto.egybest-1.0.12.js",
+      "sha256": "b9d814a0c006ed30c461f773c24199f5c392f65d87fd75a499213810e7fac232",
+      "size": 34932,
       "sources": [
         {
           "id": "egybest",
@@ -1167,15 +543,15 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.movisto.egydead",
       "name": "EgyDead",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "app": "movisto",
-      "file": "extensions/storm.movisto.egydead-1.0.12.js",
-      "sha256": "1213286d188cebc8b70c508a54f71c8e8b2f9a8c389e4ea0b3c273763b393b76",
+      "file": "extensions/storm.movisto.egydead-1.0.13.js",
+      "sha256": "3fb3dd1c023a099940e4fea12a23842f8a7328ab8c55ff2eb4ba503997d467ec",
       "size": 38303,
       "sources": [
         {
@@ -1184,7 +560,7 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.movisto.topcinema",
@@ -1206,18 +582,19 @@
     {
       "pkg": "storm.novelsto.arnovel",
       "name": "Ar-Novel",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "app": "novelsto",
-      "file": "extensions/storm.novelsto.arnovel-1.0.0.js",
-      "sha256": "77e99de9081e05dc74fa5a8b9703807361f2b463f463e29519d62b443e23f278",
-      "size": 19542,
+      "file": "extensions/storm.novelsto.arnovel-1.0.1.js",
+      "sha256": "da2ed471de0b0e60eab416348800a4553638cfdf94ad770000d2858cec1140f3",
+      "size": 19583,
       "sources": [
         {
           "id": "arnovel",
           "name": "Ar-Novel",
           "lang": "ar"
         }
-      ]
+      ],
+      "changelog": "- Latest updates, most viewed, recently added and A–Z, each with a genre filter; search with genres too.\n- Novel details with other names, author, year, country of origin and status; every chapter with its date; chapter text."
     },
     {
       "pkg": "storm.novelsto.cenele",
@@ -1288,11 +665,11 @@
     {
       "pkg": "storm.studysto.manarast",
       "name": "منارة ST",
-      "version": "1.0.17",
+      "version": "1.0.18",
       "app": "studysto",
-      "file": "extensions/storm.studysto.manarast-1.0.17.js",
-      "sha256": "3589579a565361fd25b4795f03e413db8b1d18d18271ff0c83a61b0614b7e3a7",
-      "size": 34967,
+      "file": "extensions/storm.studysto.manarast-1.0.18.js",
+      "sha256": "68a14497806257f6760fbf6dd3ce37190c1723484c1f4af9a098111dbb76ccd1",
+      "size": 35014,
       "sources": [
         {
           "id": "manara-st",
@@ -1300,16 +677,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.tvsto.arabic",
       "name": "قنوات عربية",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "app": "tvsto",
-      "file": "extensions/storm.tvsto.arabic-1.2.1.js",
-      "sha256": "63796736f9f3a5618fd48692ad376ceb1e67885bfc7cfc05821a690ccb3dcbf3",
-      "size": 13913,
+      "file": "extensions/storm.tvsto.arabic-1.2.2.js",
+      "sha256": "8fa5912bb53df20f31418936c7c1e0aed87579d0357b0b0fa5556f25e0783bea",
+      "size": 13995,
       "sources": [
         {
           "id": "arabic-tv",
@@ -1317,16 +694,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Adds LiveTVCollector's Egypt list: Shahid's free channels, Rotana, On E, Al Mamlaka, Al Araby and more.\n- Paid sports channels and restreams of them are left out."
+      "changelog": "- A stream listed under two channel names now plays on both (MBC 3 had lost its working feed to MBC 3 USA)."
     },
     {
       "pkg": "storm.tvsto.freetv",
       "name": "Free-TV",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "app": "tvsto",
-      "file": "extensions/storm.tvsto.freetv-1.0.3.js",
-      "sha256": "6c464ef65ae18ce1787110c0d93307b0f47cd81298bc40ada37e4e4522a31b5b",
-      "size": 13776,
+      "file": "extensions/storm.tvsto.freetv-1.0.4.js",
+      "sha256": "73dcd155be8c392b064bcb3a5c3667826249ee19d3d2bedeee0ee2bf6cbad6f2",
+      "size": 14451,
       "sources": [
         {
           "id": "freetv",
@@ -1334,16 +711,16 @@
           "lang": "all"
         }
       ],
-      "changelog": "- Leaves out restreams and paid channels."
+      "changelog": "- A stream listed under two channel names now plays on both."
     },
     {
       "pkg": "storm.tvsto.iptvorg",
       "name": "IPTV-org",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "app": "tvsto",
-      "file": "extensions/storm.tvsto.iptvorg-1.0.2.js",
-      "sha256": "ef6b9472b23ff77b475f70c99926094d3272cfe3a285263e9f280b25deaab51f",
-      "size": 12344,
+      "file": "extensions/storm.tvsto.iptvorg-1.0.3.js",
+      "sha256": "d908e0e3d480fc8d9d9b28c23420b35363c24e477e33204f92917dae81cabadd",
+      "size": 12657,
       "sources": [
         {
           "id": "iptvorg",
@@ -1351,7 +728,7 @@
           "lang": "all"
         }
       ],
-      "changelog": "- Free-to-air channels from around the world, from IPTV-org's public catalog.\n- Filter by country and category, and search by name, including other names a channel goes by.\n- Each channel lists every feed, best quality first; feeds that need it stream through storm."
+      "changelog": "- Leaves out restreams of paid channels (beIN, SSC, OSN) that slipped into the catalog."
     }
   ]
 }
