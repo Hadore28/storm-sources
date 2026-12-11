@@ -45,8 +45,8 @@ const idOf = (ctx: Context, href: string | null | undefined) => {
   }
 };
 const urlOf = (ctx: Context, id: string) => `${site(ctx)}/${id.split("/").map(encodeURIComponent).join("/")}/`;
-// show pages sit under series/, episodes are "tv-<show>-s<n>"; some shows still carry a film- slug
-const isSeries = (id: string, title = "") => id.startsWith("series/") || /^tv-/.test(id) || /الحلقة|الموسم/.test(id) || /^\s*(?:مشاهدة\s+)?(?:مسلسل|انمي)\s|الحلقة|الموسم/.test(title);
+// show pages sit under series/; film- and tv- addresses hold both films and shows, so the title decides
+const isSeries = (id: string, title = "") => id.startsWith("series/") || /الحلقة|الموسم/.test(id) || /^\s*(?:مشاهدة\s+)?(?:مسلسل|انمي)\s|الحلقة|الموسم/.test(title);
 const tidy = (t: string) =>
   clean(t)
     .replace(/\s*[-|]\s*(?:ايجى|ايجي)\s*بست.*$/, "")
