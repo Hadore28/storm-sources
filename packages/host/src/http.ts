@@ -130,7 +130,7 @@ export function createHttp(deps: HttpDeps): Http {
         last = await attempt(method, full, opts);
         if (!shouldRetry(last.status)) break;
       } catch (e) {
-        last = e as SourceError;
+        last = e instanceof SourceError ? e : new SourceError("network", `${new URL(full).host} broke off its answer`, String(e));
       }
     }
     if (last instanceof SourceError) throw last;
