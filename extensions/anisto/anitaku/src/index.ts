@@ -4,6 +4,7 @@
 
 import {
   SourceError,
+  chapterNumber,
   clean,
   defineAnimeSource,
   defineExtension,
@@ -107,13 +108,33 @@ function server(v: AtVideo): VideoServer | null {
 const isFilePage = (s: VideoServer) => s.kind === "embed" && /mediafire\.com|pixeldrain\.com/.test(s.url);
 
 // Seasons here are story arcs; episodes are numbered straight through, as the app shows them.
-function allEpisodes(s: AtShow): (AtEpisode & { n: number })[] {
+// season 0 holds the specials; they go after the regular seasons
+function allEpisodes(s: AtShow): (AtEpisode & { n: number; special: boolean })[] {
   let n = 0;
+  const rank = (season: number) => (season === 0 ? Number.MAX_SAFE_INTEGER : season);
   return (s.seasons ?? [])
     .slice()
-    .sort((a, b) => a.season_number - b.season_number)
-    .flatMap((season) => (season.episodes ?? []).slice().sort((a, b) => (a.episode_number ?? 0) - (b.episode_number ?? 0)))
+    .sort((a, b) => rank(a.season_number) - rank(b.season_number))
+    .flatMap((season) =>
+      (season.episodes ?? [])
+        .slice()
+        .sort((a, b) => (a.episode_number ?? 0) - (b.episode_number ?? 0))
+        .map((e) => ({ ...e, special: season.season_number === 0 })),
+    )
     .map((e) => ({ ...e, n: ++n }));
+}
+
+// "الحلقة 1078.5" is the number fans know; titles that restart every season keep the running count
+function numbered(list: ReturnType<typeof allEpisodes>) {
+  const titled = list.map((e) => chapterNumber(e.name));
+  const regular = list.flatMap((e, i) => (e.special ? [] : [titled[i]]));
+  const rising = regular.every((v, i) => v !== undefined && (i === 0 || v > regular[i - 1]!));
+  const taken = new Set(rising ? regular : list.filter((e) => !e.special).map((e) => e.n));
+  return list.map((e, i) => {
+    if (!e.special) return rising ? titled[i] : e.n;
+    const t = titled[i];
+    return t !== undefined && !taken.has(t) ? t : undefined;
+  });
 }
 
 const anitaku = defineAnimeSource({
@@ -157,9 +178,11 @@ const anitaku = defineAnimeSource({
 
   async episodes(ctx, id): Promise<Episode[]> {
     if (split(id).kind === "movie") return [{ id: "movie", number: 1 }];
-    return allEpisodes(await show(ctx, id)).map((e) => ({
+    const list = allEpisodes(await show(ctx, id));
+    const numbers = numbered(list);
+    return list.map((e, i) => ({
       id: String(e.id),
-      number: e.n,
+      number: numbers[i],
       title: clean(e.name) || undefined,
       date: e.air_date,
       thumbnail: e.still_path,
@@ -179,7 +202,7 @@ const anitaku = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.anitaku",
   name: "AniTaku",
-  version: "1.0.17",
+  version: "1.0.18",
   app: "anisto",
   sources: [anitaku],
 });

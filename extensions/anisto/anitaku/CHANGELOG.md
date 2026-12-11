@@ -1,3 +1,7 @@
+## 1.0.18
+
+- One Piece starts at episode 1 instead of the 1078.5 special: specials are counted after the regular episodes and keep the number in their title, so 1078.5 sits after 1078.
+
 ## 1.0.17
 
 - Sendvid servers play in storm's own player.
