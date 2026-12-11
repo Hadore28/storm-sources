@@ -135,7 +135,10 @@ function episodesOf(body: string): Episode[] {
   if (!obj) return [];
   return [...obj.matchAll(/\{\s*num\s*:\s*(\d+)\s*,\s*servers\s*:\s*\[([\s\S]*?)\]\s*\}/g)].map((m) => ({
     num: Number(m[1]),
-    servers: [...m[2].matchAll(/\{\s*name\s*:\s*"([^"]*)"\s*,\s*url\s*:\s*"([^"]*)"\s*\}/g)].map((s) => ({ name: decode(s[1]), url: decode(s[2]) })),
+    // lectures not uploaded yet carry a server with an empty link
+    servers: [...m[2].matchAll(/\{\s*name\s*:\s*"([^"]*)"\s*,\s*url\s*:\s*"([^"]*)"\s*\}/g)]
+      .map((s) => ({ name: decode(s[1]), url: decode(s[2]).trim() }))
+      .filter((s) => /^https?:\/\//.test(s.url)),
   }));
 }
 
@@ -212,7 +215,7 @@ const manara = defineStudySource({
 export default defineExtension({
   pkg: "storm.studysto.manarast",
   name: "منارة ST",
-  version: "1.0.17",
+  version: "1.0.18",
   app: "studysto",
   sources: [manara],
 });

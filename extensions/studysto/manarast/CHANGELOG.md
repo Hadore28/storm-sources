@@ -1,3 +1,7 @@
+## 1.0.18
+
+- Lectures the site lists before uploading them show as unavailable instead of failing to play, and no longer count toward a teacher's lectures.
+
 ## 1.0.17
 
 - Sendvid servers play in storm's own player.
