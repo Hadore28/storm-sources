@@ -328,7 +328,7 @@ export function madara(site: MadaraSite): MangaSource {
     async pages(ctx, id, chapter) {
       const path = [...pathOf(id), ...chapter.split("~")].map(encodeURIComponent).join("/");
       const doc = await ctx.http.doc(`${base(ctx)}/${path}/?style=list`);
-      if (doc.one("#chapter-protector-data, .madara-ip-canvas-stack")) throw new SourceError("unsupported", `${site.name} locks its chapter pages`);
+      if (doc.one("#chapter-protector-data, .madara-ip-canvas-stack, img[data-encrypted-src]")) throw new SourceError("unsupported", `${site.name} locks its chapter pages`);
       const urls = doc
         .all("div.page-break img, li.blocks-gallery-item img, .reading-content .text-left img, .reading-content img")
         .map(imageOf)

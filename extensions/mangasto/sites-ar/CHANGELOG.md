@@ -1,7 +1,7 @@
 ## 1.0.2
 
 - Manga Starz moved to starzmanga.org.
-- Chapters a site draws in a protected canvas say they can only be read on the site, instead of opening empty.
+- Chapters a site protects (drawn in a canvas or with encrypted images) say they can only be read on the site, instead of opening empty.
 - Plugin and ajax links some sites print in the chapter list no longer show up as empty chapters.
 
 ## 1.0.1
