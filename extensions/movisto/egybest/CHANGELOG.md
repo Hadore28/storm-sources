@@ -1,3 +1,8 @@
+## 1.0.12
+
+- Moved to egytbest.watch; every list was empty because the old address now sends everything to the home page.
+- Series whose address starts with film- or tv- open as series with their episodes, and titles lose the site's name.
+
 ## 1.0.11
 
 - Sendvid servers play in storm's own player.

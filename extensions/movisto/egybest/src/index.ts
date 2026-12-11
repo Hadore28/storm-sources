@@ -1,4 +1,4 @@
-// EgyBest (ايجي بست, egytbest.live) — Arabic-subtitled movies, series and
+// EgyBest (ايجي بست, egytbest.watch) — Arabic-subtitled movies, series and
 // anime. Every title page carries its players as buttons, and series and
 // episode pages carry the season's episode row.
 
@@ -21,7 +21,7 @@ import {
 } from "@storm-sources/sdk";
 import { withDirect } from "../../../players";
 
-const DEFAULT_SITE = "https://egytbest.live";
+const DEFAULT_SITE = "https://egytbest.watch";
 const L = (en: string, ar: string): Text => ({ en, ar });
 
 const site = (ctx: Context) => {
@@ -45,10 +45,11 @@ const idOf = (ctx: Context, href: string | null | undefined) => {
   }
 };
 const urlOf = (ctx: Context, id: string) => `${site(ctx)}/${id.split("/").map(encodeURIComponent).join("/")}/`;
-const isSeries = (id: string) => id.startsWith("series/") || /الحلقة|الموسم/.test(id);
+// show pages sit under series/, episodes are "tv-<show>-s<n>"; some shows still carry a film- slug
+const isSeries = (id: string, title = "") => id.startsWith("series/") || /^tv-/.test(id) || /الحلقة|الموسم/.test(id) || /^\s*(?:مشاهدة\s+)?(?:مسلسل|انمي)\s|الحلقة|الموسم/.test(title);
 const tidy = (t: string) =>
   clean(t)
-    .replace(/\s*-\s*ايجى\s*بست.*$/, "")
+    .replace(/\s*[-|]\s*(?:ايجى|ايجي)\s*بست.*$/, "")
     .replace(/^(?:مشاهدة\s+)?(?:فيلم|مسلسل|انمي|برنامج)\s+/, "")
     .replace(/\s+(?:مترجم[ةه]?|مدبلج[ةه]?|كامل[ةه]?|اون\s*لاين)(?=\s|$)/g, "")
     .trim();
@@ -57,9 +58,10 @@ const fullSize = (src: string | null | undefined) => (src && !/src-default/.test
 function cards(ctx: Context, doc: Doc): FilmSummary[] {
   return doc.all("a.block").flatMap((a): FilmSummary[] => {
     const id = idOf(ctx, a.href());
-    const title = tidy(a.one("h3.title")?.text() ?? a.one("img")?.attr("alt") ?? "");
+    const raw = clean(a.one("h3.title")?.text() ?? a.one("img")?.attr("alt") ?? "");
+    const title = tidy(raw);
     if (!id || !title || id === "series/انمي") return [];
-    return [{ id, title, cover: fullSize(a.one("img")?.href("data-src")), url: urlOf(ctx, id), kind: isSeries(id) ? "series" : "movie", year: year(title), quality: clean(a.one(".ribbon")?.text()) || undefined }];
+    return [{ id, title, cover: fullSize(a.one("img")?.href("data-src")), url: urlOf(ctx, id), kind: isSeries(id, raw) ? "series" : "movie", year: year(title), quality: clean(a.one(".ribbon")?.text()) || undefined }];
   });
 }
 
@@ -123,7 +125,7 @@ const egybest = defineFilmSource({
     const raw = doc.one("meta[property='og:title']")?.attr("content") ?? "";
     if (!raw) throw new SourceError("not-found", `EgyBest has no title "${id}"`);
     const info = facts(doc);
-    const series = isSeries(id);
+    const series = isSeries(id, raw) || episodeRow(ctx, doc).length > 0;
     const title = tidy(raw).replace(/\s+الموسم\s+.+$/, "").replace(/\s+الحلقة\s+\d+.*$/, "");
     return {
       id,
@@ -175,7 +177,7 @@ const egybest = defineFilmSource({
 export default defineExtension({
   pkg: "storm.movisto.egybest",
   name: "EgyBest",
-  version: "1.0.11",
+  version: "1.0.12",
   app: "movisto",
   sources: [egybest],
 });
