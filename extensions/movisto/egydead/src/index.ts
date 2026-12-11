@@ -25,7 +25,7 @@ import {
 } from "@storm-sources/sdk";
 import { withDirect } from "../../../players";
 
-const DEFAULT_SITE = "https://tv10.egydead.live";
+const DEFAULT_SITE = "https://tv11.egydead.live";
 const L = (en: string, ar: string): Text => ({ en, ar });
 
 // The site's sections: [path, English, Arabic]
@@ -234,7 +234,7 @@ const egydead = defineFilmSource({
 export default defineExtension({
   pkg: "storm.movisto.egydead",
   name: "EgyDead",
-  version: "1.0.12",
+  version: "1.0.13",
   app: "movisto",
   sources: [egydead],
 });

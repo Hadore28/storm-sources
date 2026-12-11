@@ -1,3 +1,7 @@
+## 1.0.13
+
+- Moved to tv11.egydead.live.
+
 ## 1.0.12
 
 - Sendvid servers play in storm's own player.
