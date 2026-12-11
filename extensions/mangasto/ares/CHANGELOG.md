@@ -1,3 +1,7 @@
+## 1.0.2
+
+- Series that have no chapters yet are left out of lists, so none opens empty.
+
 ## 1.0.1
 
 - Built for SDK 2, which adds anime, film, novel and book sources; nothing changes for readers.

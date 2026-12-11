@@ -152,7 +152,8 @@ async function catalog(ctx: Context, page: number, filters: FilterValues, sort: 
     },
     cacheMs: 5 * 60_000,
   });
-  return { items: res.items.filter((i) => i.type !== "Novel").map(summary), hasNext: res.hasMore };
+  // series added before their first chapter would open empty
+  return { items: res.items.filter((i) => i.type !== "Novel" && i._count?.chapters !== 0).map(summary), hasNext: res.hasMore };
 }
 
 const ares = defineSource({
@@ -276,7 +277,7 @@ const ares = defineSource({
 export default defineExtension({
   pkg: "storm.mangasto.ares",
   name: "Ares Manga",
-  version: "1.0.1",
+  version: "1.0.2",
   app: "mangasto",
   sources: [ares],
 });
