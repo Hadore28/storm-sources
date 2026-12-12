@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-12-11T15:40:28.310Z",
+  "generatedAt": "2026-12-12T21:13:33.186Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -627,57 +627,6 @@
           "lang": "ar"
         }
       ]
-    },
-    {
-      "pkg": "storm.studysto.edson",
-      "name": "Edson",
-      "version": "1.0.17",
-      "app": "studysto",
-      "file": "extensions/storm.studysto.edson-1.0.17.js",
-      "sha256": "500b7eeed698452616f91554af9feaff84f08fc149ae4f8621c11438555cd4b7",
-      "size": 33797,
-      "sources": [
-        {
-          "id": "edson",
-          "name": "Edson",
-          "lang": "ar"
-        }
-      ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
-    },
-    {
-      "pkg": "storm.studysto.eduiraq",
-      "name": "EduIraq",
-      "version": "1.0.17",
-      "app": "studysto",
-      "file": "extensions/storm.studysto.eduiraq-1.0.17.js",
-      "sha256": "513e89bf006338c79075dbf33528e63bf5e661c58b728100c0b8aa908056d55c",
-      "size": 103788,
-      "sources": [
-        {
-          "id": "eduiraq",
-          "name": "EduIraq",
-          "lang": "ar"
-        }
-      ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
-    },
-    {
-      "pkg": "storm.studysto.manarast",
-      "name": "منارة ST",
-      "version": "1.0.18",
-      "app": "studysto",
-      "file": "extensions/storm.studysto.manarast-1.0.18.js",
-      "sha256": "68a14497806257f6760fbf6dd3ce37190c1723484c1f4af9a098111dbb76ccd1",
-      "size": 35014,
-      "sources": [
-        {
-          "id": "manara-st",
-          "name": "منارة ST",
-          "lang": "ar"
-        }
-      ],
-      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.tvsto.arabic",
