@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-12-13T10:16:20.918Z",
+  "generatedAt": "2026-12-13T21:31:05.614Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -23,11 +23,11 @@
     {
       "pkg": "storm.anisto.anime4up",
       "name": "Anime4up",
-      "version": "1.0.20",
+      "version": "1.0.21",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anime4up-1.0.20.js",
-      "sha256": "26613fd6e66a68acb55ffa9493175d31cb6e92762fcfbe7928acf477f9755c51",
-      "size": 41602,
+      "file": "extensions/storm.anisto.anime4up-1.0.21.js",
+      "sha256": "883508f178203fce06a1fe48ed3e17504cb83717d096345f71cf1bef4ad9d3b5",
+      "size": 41726,
       "sources": [
         {
           "id": "anime4up",
@@ -35,16 +35,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Sendvid servers play in storm's own player."
+      "changelog": "- Moved to animee4up.com. Servers play again: they are asked for at the address the site redirects to."
     },
     {
       "pkg": "storm.anisto.anitaku",
       "name": "AniTaku",
-      "version": "1.0.18",
+      "version": "1.0.19",
       "app": "anisto",
-      "file": "extensions/storm.anisto.anitaku-1.0.18.js",
-      "sha256": "9ef8d288ede99cf7f4c0e1614f6655fa7ede558e24fa7850c3b127e4fc284e34",
-      "size": 34212,
+      "file": "extensions/storm.anisto.anitaku-1.0.19.js",
+      "sha256": "97673e7c50a329f9df75ff9dcbec510c62c86773a3cbc11eb2792576a498c399",
+      "size": 34336,
       "sources": [
         {
           "id": "anitaku",
@@ -52,16 +52,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Sendvid servers play in storm's own player."
+      "changelog": "- One Piece starts at episode 1 instead of the 1078.5 special: specials are counted after the regular episodes and keep the number in their title, so 1078.5 sits after 1078."
     },
     {
       "pkg": "storm.anisto.slayer",
       "name": "AnimeSlayer",
-      "version": "1.0.18",
+      "version": "1.0.19",
       "app": "anisto",
-      "file": "extensions/storm.anisto.slayer-1.0.18.js",
-      "sha256": "ec469d4ba688c2cf24fdf88d3084c9121fb12a33ed39e09fe31fb3d9ffadc94f",
-      "size": 33919,
+      "file": "extensions/storm.anisto.slayer-1.0.19.js",
+      "sha256": "b9571a377ec9dfda89e85006e4429a779d184378f0c9ca83c6e73d1f222fe98b",
+      "size": 34043,
       "sources": [
         {
           "id": "slayer",
@@ -69,16 +69,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.anisto.witanime",
       "name": "WitAnime",
-      "version": "1.0.19",
+      "version": "1.0.20",
       "app": "anisto",
-      "file": "extensions/storm.anisto.witanime-1.0.19.js",
-      "sha256": "63fb4075f73288d38c4c3f19d8033c340f0bcab3ed99a5b895dfde64ad5326df",
-      "size": 41272,
+      "file": "extensions/storm.anisto.witanime-1.0.20.js",
+      "sha256": "fbde1ecac25e3ec593713c205a8dfee62101cb294d4fe45aeeb4f331c465f908",
+      "size": 41396,
       "sources": [
         {
           "id": "witanime",
@@ -86,16 +86,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.anisto.witcher",
       "name": "AnimeWitcher",
-      "version": "1.0.14",
+      "version": "1.0.15",
       "app": "anisto",
-      "file": "extensions/storm.anisto.witcher-1.0.14.js",
-      "sha256": "7ba878052a7d901c04cab2fc41c54728b5b1b03f621646e5a1193e221d5cc69c",
-      "size": 34603,
+      "file": "extensions/storm.anisto.witcher-1.0.15.js",
+      "sha256": "2525fa302dfff01a04d76e47b611a992f2fcd0a5b4699dbe990df9ae6303febd",
+      "size": 34727,
       "sources": [
         {
           "id": "witcher",
@@ -103,7 +103,7 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.booksto.foulabook",
@@ -480,11 +480,11 @@
     {
       "pkg": "storm.movisto.arabseed",
       "name": "ArabSeed",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "app": "movisto",
-      "file": "extensions/storm.movisto.arabseed-1.0.4.js",
-      "sha256": "5cdf222bc8ec3e9dc2866ac603c37571a96a44387c6a7742402285fb461f0c1a",
-      "size": 35582,
+      "file": "extensions/storm.movisto.arabseed-1.0.5.js",
+      "sha256": "b6997d633b825606d19613eecfc3e8cea6aaccd7b6de4511b02bf3dd13c781f8",
+      "size": 35706,
       "sources": [
         {
           "id": "arabseed",
@@ -492,16 +492,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.movisto.asia2tv",
       "name": "Asia2TV",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "app": "movisto",
-      "file": "extensions/storm.movisto.asia2tv-1.0.4.js",
-      "sha256": "aad1f418790256e5424e309775db572d1c13137315b004c1aa3b114f14fc18fb",
-      "size": 32451,
+      "file": "extensions/storm.movisto.asia2tv-1.0.5.js",
+      "sha256": "d7e64c4cec8fa6c146648fd17db22f67fada82de6938b4c4b5bb3891decf0e15",
+      "size": 32575,
       "sources": [
         {
           "id": "asia2tv",
@@ -509,16 +509,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.movisto.egybest",
       "name": "EgyBest",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "app": "movisto",
-      "file": "extensions/storm.movisto.egybest-1.0.12.js",
-      "sha256": "b9d814a0c006ed30c461f773c24199f5c392f65d87fd75a499213810e7fac232",
-      "size": 34932,
+      "file": "extensions/storm.movisto.egybest-1.0.13.js",
+      "sha256": "d7a13a430bb411dcdbd6175867d3004916d73b5577546b07b2c862087d646ad0",
+      "size": 35056,
       "sources": [
         {
           "id": "egybest",
@@ -526,16 +526,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Sendvid servers play in storm's own player."
+      "changelog": "- Moved to egytbest.watch; every list was empty because the old address now sends everything to the home page.\n- Series whose address starts with film- or tv- open as series with their episodes, and titles lose the site's name."
     },
     {
       "pkg": "storm.movisto.egydead",
       "name": "EgyDead",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "app": "movisto",
-      "file": "extensions/storm.movisto.egydead-1.0.13.js",
-      "sha256": "3fb3dd1c023a099940e4fea12a23842f8a7328ab8c55ff2eb4ba503997d467ec",
-      "size": 38303,
+      "file": "extensions/storm.movisto.egydead-1.0.14.js",
+      "sha256": "ee4d5605142ea908617576206026d7f059df566f04db8ee6315cb65ed92b5743",
+      "size": 38427,
       "sources": [
         {
           "id": "egydead",
@@ -543,16 +543,16 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Sendvid servers play in storm's own player."
+      "changelog": "- Moved to tv11.egydead.live."
     },
     {
       "pkg": "storm.movisto.topcinema",
       "name": "TopCinema",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "app": "movisto",
-      "file": "extensions/storm.movisto.topcinema-1.0.11.js",
-      "sha256": "c01933aa69c8c1234a4ef195a346a8289ae3a9f22b57afa704357fd82e8d7626",
-      "size": 38323,
+      "file": "extensions/storm.movisto.topcinema-1.0.12.js",
+      "sha256": "acd04b93ede53f67395ce42449574ca33b31a0b4549af24dcc27ec0ea996e02a",
+      "size": 38447,
       "sources": [
         {
           "id": "topcinema",
@@ -560,7 +560,7 @@
           "lang": "ar"
         }
       ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
+      "changelog": "- Sendvid servers play in storm's own player."
     },
     {
       "pkg": "storm.novelsto.arnovel",
