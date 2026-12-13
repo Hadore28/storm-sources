@@ -1,3 +1,7 @@
+## 1.0.13
+
+- Mp4upload plays in storm's own player again.
+
 ## 1.0.12
 
 - Moved to egytbest.watch; every list was empty because the old address now sends everything to the home page.

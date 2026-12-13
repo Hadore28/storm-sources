@@ -258,7 +258,7 @@ const anime4up = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.anime4up",
   name: "Anime4up",
-  version: "1.0.20",
+  version: "1.0.21",
   app: "anisto",
   sources: [anime4up],
 });

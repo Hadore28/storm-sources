@@ -1,3 +1,7 @@
+## 1.0.20
+
+- Mp4upload plays in storm's own player again.
+
 ## 1.0.19
 
 - Sendvid servers play in storm's own player.

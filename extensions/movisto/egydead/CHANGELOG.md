@@ -1,3 +1,7 @@
+## 1.0.14
+
+- Mp4upload plays in storm's own player again.
+
 ## 1.0.13
 
 - Moved to tv11.egydead.live.

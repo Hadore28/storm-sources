@@ -1,3 +1,7 @@
+## 1.0.21
+
+- Mp4upload plays in storm's own player again.
+
 ## 1.0.20
 
 - Moved to animee4up.com. Servers play again: they are asked for at the address the site redirects to.

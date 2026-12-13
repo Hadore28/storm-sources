@@ -164,7 +164,7 @@ const witcher = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.witcher",
   name: "AnimeWitcher",
-  version: "1.0.14",
+  version: "1.0.15",
   app: "anisto",
   sources: [witcher],
 });

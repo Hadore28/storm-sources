@@ -287,7 +287,7 @@ const witanime = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.witanime",
   name: "WitAnime",
-  version: "1.0.19",
+  version: "1.0.20",
   app: "anisto",
   sources: [witanime],
 });

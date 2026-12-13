@@ -65,7 +65,9 @@ const mp4upload: Extractor = async (ctx, url) => {
   const id = /mp4upload\.com\/(?:embed-)?([a-z0-9]{12})/i.exec(url)?.[1];
   if (!id) return [];
   const html = await (await page(ctx, `https://www.mp4upload.com/embed-${id}.html`)).text();
-  const src = /src:\s*"(https?:\/\/[^"]+\.mp4[^"]*)"/.exec(html)?.[1];
+  // the old player named the file in its setup; the new one is a plain <video>
+  const src = /src:\s*"(https?:\/\/[^"]+\.mp4[^"]*)"/.exec(html)?.[1] ?? /<video[^>]+src="(https?:\/\/[^"]+\.mp4[^"]*)"/.exec(html)?.[1];
+  if (!src && /<title>Video removed/i.test(html)) throw new Gone();
   return src ? [{ url: src, kind: "mp4", referer: "https://www.mp4upload.com/" }] : [];
 };
 
