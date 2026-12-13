@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-12-12T21:13:33.186Z",
+  "generatedAt": "2026-12-13T10:16:20.918Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -53,23 +53,6 @@
         }
       ],
       "changelog": "- Sendvid servers play in storm's own player."
-    },
-    {
-      "pkg": "storm.anisto.okanime",
-      "name": "OkAnime",
-      "version": "1.0.4",
-      "app": "anisto",
-      "file": "extensions/storm.anisto.okanime-1.0.4.js",
-      "sha256": "614a54d4a3ba71c451ef3c9cfb3158c43bc0cb1dc00abf74798552cd1d6ad6bc",
-      "size": 32968,
-      "sources": [
-        {
-          "id": "okanime",
-          "name": "OkAnime",
-          "lang": "ar"
-        }
-      ],
-      "changelog": "- Megamax servers open into every copy they hold, each one its own server."
     },
     {
       "pkg": "storm.anisto.slayer",
