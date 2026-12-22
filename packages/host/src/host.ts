@@ -73,6 +73,15 @@ export interface HostOptions {
   log?: (sourceId: string, message: string, data?: unknown) => void;
   /** how long each kind of answer is kept, in ms */
   ttl?: Partial<Record<Operation, number>>;
+  /** how much longer an expired answer may still be shown while a new one is fetched behind it, in ms */
+  stale?: Partial<Record<Operation, number>>;
+  /** whether this caller takes an expired answer; jobs that look for news don't */
+  serveStale?: () => boolean;
+}
+
+interface Kept<T> {
+  value: T;
+  until: number;
 }
 
 const TTL: Record<Operation, number> = {
@@ -223,32 +232,43 @@ export class SourceHost {
   }
 
   // Identical calls made at the same moment share one trip to the site.
-  private run<T>(id: string, op: Operation, key: string, work: (e: Entry, ctx: Context) => Promise<T>): Promise<T> {
+  private async run<T>(id: string, op: Operation, key: string, work: (e: Entry, ctx: Context) => Promise<T>): Promise<T> {
+    this.entry(id);
     const cacheKey = `res:${id}:${op}:${key}`;
+    const started = performance.now();
+    const kept = await this.cache.get<Kept<T>>(cacheKey);
+    const fresh = !!kept && kept.until > Date.now();
+    if (kept && (fresh || this.opts.serveStale?.())) {
+      this.opts.onCall?.({ sourceId: id, op, ms: performance.now() - started, cached: true, ok: true });
+      if (!fresh) this.fetchNew(id, op, cacheKey, work).catch(() => {});
+      return kept.value;
+    }
+    return this.fetchNew(id, op, cacheKey, work);
+  }
+
+  private fetchNew<T>(id: string, op: Operation, cacheKey: string, work: (e: Entry, ctx: Context) => Promise<T>): Promise<T> {
     const pending = this.inflight.get(cacheKey);
     if (pending) return pending as Promise<T>;
-    const p = this.runOnce(id, op, cacheKey, work).finally(() => this.inflight.delete(cacheKey));
+    const p = this.fetchOnce(id, op, cacheKey, work).finally(() => this.inflight.delete(cacheKey));
     this.inflight.set(cacheKey, p);
     return p;
   }
 
-  private async runOnce<T>(id: string, op: Operation, cacheKey: string, work: (e: Entry, ctx: Context) => Promise<T>): Promise<T> {
+  private async fetchOnce<T>(id: string, op: Operation, cacheKey: string, work: (e: Entry, ctx: Context) => Promise<T>): Promise<T> {
     const e = this.entry(id);
     const started = performance.now();
-    const hit = await this.cache.get<T>(cacheKey);
-    if (hit !== undefined) {
-      this.opts.onCall?.({ sourceId: id, op, ms: performance.now() - started, cached: true, ok: true });
-      return hit;
-    }
     this.opts.admit?.(id, op);
     try {
       const value = await work(e, this.context(id));
-      await this.cache.set(cacheKey, value, e.source.cache?.[op] ?? this.opts.ttl?.[op] ?? TTL[op]);
+      const ttl = e.source.cache?.[op] ?? this.opts.ttl?.[op] ?? TTL[op];
+      await this.cache.set(cacheKey, { value, until: Date.now() + ttl } satisfies Kept<T>, ttl + (this.opts.stale?.[op] ?? 0));
       this.opts.onCall?.({ sourceId: id, op, ms: performance.now() - started, cached: false, ok: true });
       return value;
     } catch (err) {
       // Anything that isn't a SourceError is a bug or a layout change in the extension.
       const se = isSourceError(err) ? err : new SourceError("changed", err instanceof Error ? err.message : String(err));
+      // the site took it down, so the old answer goes too
+      if (se.kind === "not-found") await this.cache.set(cacheKey, null, -1);
       this.opts.onCall?.({ sourceId: id, op, ms: performance.now() - started, cached: false, ok: false, error: { kind: se.kind, message: se.message } });
       throw se;
     }
@@ -384,10 +404,11 @@ export class SourceHost {
   }
 
   /** Fetches a cover or page for the image proxy, the way the source needs it fetched. */
-  image(id: string, url: string, timeoutMs = 20_000): Promise<Response> {
+  image(id: string, url: string, timeoutMs = 20_000, redirect: RequestRedirect = "follow"): Promise<Response> {
     const { source } = this.entry(id);
     const proxy = this.opts.proxy?.(id);
     return this.fetch(url, {
+      redirect,
       headers: { "User-Agent": DEFAULT_USER_AGENT, Referer: `${source.baseUrl}/`, ...source.images?.headers },
       signal: AbortSignal.timeout(timeoutMs),
       ...(proxy ? { proxy } : {}),

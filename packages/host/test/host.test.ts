@@ -102,6 +102,47 @@ describe("SourceHost", () => {
     expect(events).toEqual([false, true]);
   });
 
+  test("an expired answer shows at once while a new one is fetched, only for callers that take it", async () => {
+    const { ext, calls } = fake();
+    let stale = true;
+    const host = new SourceHost({ ttl: { list: 5 }, stale: { list: 60_000 }, serveStale: () => stale });
+    host.register(ext);
+    await host.list("fake-en", "latest");
+    await Bun.sleep(10);
+    const started = performance.now();
+    await Promise.all([host.list("fake-en", "latest"), host.list("fake-en", "latest")]);
+    expect(performance.now() - started).toBeLessThan(15);
+    await Bun.sleep(40);
+    expect(calls()).toBe(2);
+    stale = false;
+    await host.list("fake-en", "latest");
+    expect(calls()).toBe(3);
+  });
+
+  test("an expired answer survives the site failing, but not the page being taken down", async () => {
+    let fail: SourceError | null = null;
+    const host = new SourceHost({ ttl: { manga: 1 }, stale: { manga: 60_000 }, serveStale: () => true });
+    host.register(
+      fake({
+        async manga(_ctx, id) {
+          if (fail) throw fail;
+          return { id, title: "Alpha", altTitles: [], authors: [], artists: [], genres: [] };
+        },
+      }).ext,
+    );
+    await host.manga("fake-en", "a");
+    fail = new SourceError("network", "down");
+    for (let i = 0; i < 2; i++) {
+      await Bun.sleep(5);
+      expect((await host.manga("fake-en", "a")).title).toBe("Alpha");
+    }
+    fail = new SourceError("not-found", "gone");
+    await Bun.sleep(5);
+    await host.manga("fake-en", "a");
+    await Bun.sleep(5);
+    await expect(host.manga("fake-en", "a")).rejects.toMatchObject({ kind: "not-found" });
+  });
+
   test("a source id can't be claimed by two packages", () => {
     const host = new SourceHost();
     host.register(fake().ext);
