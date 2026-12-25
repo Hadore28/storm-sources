@@ -21,6 +21,8 @@ jobs:
         continue-on-error: true
         env:
           STORM_LIVE: "1"
+        # bash on its own turns pipefail on, so a failure isn't hidden by tee
+        shell: bash
         run: bun test 2>&1 | tee live.log
 
       - name: Open or update the health issue
