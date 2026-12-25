@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-12-22T11:45:47.513Z",
+  "generatedAt": "2026-12-25T22:17:22.346Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -163,11 +163,11 @@
     {
       "pkg": "storm.mangasto.azora",
       "name": "Azora",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "app": "mangasto",
-      "file": "extensions/storm.mangasto.azora-1.0.2.js",
-      "sha256": "02eee6cf91d75ef7cb1f6b1da658ecd71caafdc75b96cbc010199b25bf739339",
-      "size": 14209,
+      "file": "extensions/storm.mangasto.azora-1.0.3.js",
+      "sha256": "83f3e0aad4541d828f192b980c802a4079ad3c7616b01908667befe48b2c0022",
+      "size": 14506,
       "sources": [
         {
           "id": "azora",
@@ -176,7 +176,7 @@
           "icon": "https://azorafly.com/apple-touch-icon.png"
         }
       ],
-      "changelog": "- Built for SDK 2, which adds anime, film, novel and book sources; nothing changes for readers.\n- Genre names match storm's genres in a few more Arabic spellings."
+      "changelog": "- A chapter with an image missing its address still opens, without that image."
     },
     {
       "pkg": "storm.mangasto.lekmanga",
