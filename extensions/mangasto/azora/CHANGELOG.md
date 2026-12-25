@@ -1,3 +1,7 @@
+## 1.0.3
+
+- Chapters open again: Azora moved their pictures to the chapter's own page.
+
 ## 1.0.2
 
 - A chapter with an image missing its address still opens, without that image.

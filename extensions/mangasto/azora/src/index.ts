@@ -55,6 +55,7 @@ interface AzChapter {
   isLocked?: boolean;
   isPermanentlyLocked?: boolean;
   isLockedByCoins?: boolean;
+  isAccessible?: boolean;
   price?: number;
 }
 
@@ -104,6 +105,15 @@ async function query(ctx: Context, page: number, filters: FilterValues, orderBy:
   });
   const items = res.posts.filter((p) => COMICS.includes(p.seriesType)).map(summary);
   return { items, hasNext: page * PER_PAGE < res.totalCount };
+}
+
+// Paid chapters can only be read on Azora itself.
+const paid = (c: AzChapter) => !!(c.isLocked || c.isPermanentlyLocked || c.isLockedByCoins || c.isAccessible === false);
+
+async function chapterList(ctx: Context, slug: string, cacheMs?: number) {
+  const list = await ctx.http.json<AzChapter[]>(`${API}/post/chapters`, { query: { postSlug: slug }, cacheMs });
+  if (!Array.isArray(list)) throw new SourceError("changed", "Azora's chapter list is not a list");
+  return list;
 }
 
 const azora = defineSource({
@@ -174,14 +184,10 @@ const azora = defineSource({
   },
 
   async chapters(ctx, slug) {
-    const list = await ctx.http.json<AzChapter[]>(`${API}/post/chapters`, { query: { postSlug: slug } });
-    if (!Array.isArray(list)) throw new SourceError("changed", "Azora's chapter list is not a list");
-    return list
+    return (await chapterList(ctx, slug))
       .slice()
       .reverse()
       .map((c): Chapter => {
-        // Paid chapters can only be read on Azora itself.
-        const paid = !!(c.isLocked || c.isPermanentlyLocked || c.isLockedByCoins);
         return {
           id: String(c.id),
           number: Number.isFinite(c.number) ? c.number : chapterNumber(c.slug),
@@ -189,30 +195,23 @@ const azora = defineSource({
           lang: "ar",
           date: c.createdAt,
           url: `${SITE}/series/${slug}/${c.slug}`,
-          external: paid,
+          external: paid(c),
         };
       });
   },
 
-  async pages(ctx, _slug, chapterId) {
-    const res = await ctx.http.json<{ chapter?: { images?: { url: string; order?: number }[]; isLocked?: boolean; isAccessible?: boolean } }>(
-      `${API}/chapter`,
-      { query: { chapterId } },
-    );
-    const c = res.chapter;
+  // Azora answers for a chapter's pictures only on its public page
+  async pages(ctx, slug, chapterId) {
+    const c = (await chapterList(ctx, slug, 10 * 60_000)).find((x) => String(x.id) === chapterId);
     if (!c) throw new SourceError("not-found", "Azora has no such chapter");
-    if (c.isLocked || c.isAccessible === false) throw new SourceError("unsupported", "This chapter is paid on Azora");
-    // now and then an image comes with an empty or relative address; one bad image shouldn't lose the chapter
-    const pages = (c.images ?? [])
-      .slice()
-      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-      .flatMap((i) => {
-        try {
-          const url = typeof i.url === "string" && i.url.trim() ? new URL(i.url.trim(), SITE).href : "";
-          return /^https?:\/\//.test(url) ? [{ url }] : [];
-        } catch {
-          return [];
-        }
+    if (paid(c)) throw new SourceError("unsupported", "This chapter is paid on Azora");
+    const doc = await ctx.http.doc(`${SITE}/series/${encodeURIComponent(slug)}/${encodeURIComponent(c.slug)}`, { headers: { Accept: "text/html" } });
+    const pages = doc
+      .all("img[data-reader-page-image]")
+      .sort((x, y) => Number(x.attr("data-reader-index") ?? 0) - Number(y.attr("data-reader-index") ?? 0))
+      .flatMap((img) => {
+        const url = img.href("src");
+        return url && /^https?:\/\//.test(url) ? [{ url, width: Number(img.attr("width")) || undefined, height: Number(img.attr("height")) || undefined }] : [];
       });
     if (!pages.length) throw new SourceError("not-found", "Azora has no pages for this chapter yet");
     return pages;
@@ -227,7 +226,7 @@ const azora = defineSource({
 export default defineExtension({
   pkg: "storm.mangasto.azora",
   name: "Azora",
-  version: "1.0.2",
+  version: "1.0.3",
   app: "mangasto",
   sources: [azora],
 });
