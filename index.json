@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-12-25T22:30:54.862Z",
+  "generatedAt": "2026-12-26T09:55:16.546Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -531,11 +531,11 @@
     {
       "pkg": "storm.movisto.egydead",
       "name": "EgyDead",
-      "version": "1.0.14",
+      "version": "1.0.15",
       "app": "movisto",
-      "file": "extensions/storm.movisto.egydead-1.0.14.js",
-      "sha256": "ee4d5605142ea908617576206026d7f059df566f04db8ee6315cb65ed92b5743",
-      "size": 38427,
+      "file": "extensions/storm.movisto.egydead-1.0.15.js",
+      "sha256": "a59a591727179694091ef27fd08f5f0ad05e053e9c16f6245dab60ffa3e52467",
+      "size": 38594,
       "sources": [
         {
           "id": "egydead",
