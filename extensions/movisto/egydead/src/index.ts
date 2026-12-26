@@ -217,7 +217,11 @@ const egydead = defineFilmSource({
     const url = urlOf(ctx, episodeId ?? filmId);
     // the players have their own page; older copies of the site show them after a "watch" form instead
     let doc = await ctx.http.doc(`${url.replace(/\/?$/, "/")}watch/`, { headers: { Referer: url } }).catch(() => null);
-    if (!doc?.one(".serversList li[data-link]")) doc = ctx.html(await ctx.http.text(url, { method: "POST", form: { View: "1" }, headers: { Referer: url } }), url);
+    if (!doc?.one(".serversList li[data-link]")) {
+      // a form sent to an address that redirects is lost, so it goes to the one the page ends up on
+      const page = (await ctx.http.request("GET", url)).url || url;
+      doc = ctx.html(await ctx.http.text(page, { method: "POST", form: { View: "1" }, headers: { Referer: page } }), page);
+    }
     const out: VideoServer[] = doc.all(".serversList li[data-link]").flatMap((li): VideoServer[] => {
       const link = li.href("data-link");
       return link ? [{ name: clean(li.one("p")?.text()) || new URL(link).host, url: link, kind: /\.m3u8(\?|$)/.test(link) ? "hls" : "embed", audio: "sub", lang: "ar" }] : [];
@@ -234,7 +238,7 @@ const egydead = defineFilmSource({
 export default defineExtension({
   pkg: "storm.movisto.egydead",
   name: "EgyDead",
-  version: "1.0.14",
+  version: "1.0.15",
   app: "movisto",
   sources: [egydead],
 });
