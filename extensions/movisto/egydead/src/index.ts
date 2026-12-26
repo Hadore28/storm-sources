@@ -217,10 +217,12 @@ const egydead = defineFilmSource({
     const url = urlOf(ctx, episodeId ?? filmId);
     // the players have their own page; older copies of the site show them after a "watch" form instead
     let doc = await ctx.http.doc(`${url.replace(/\/?$/, "/")}watch/`, { headers: { Referer: url } }).catch(() => null);
-    if (!doc?.one(".serversList li[data-link]")) {
-      // a form sent to an address that redirects is lost, so it goes to the one the page ends up on
-      const page = (await ctx.http.request("GET", url)).url || url;
-      doc = ctx.html(await ctx.http.text(page, { method: "POST", form: { View: "1" }, headers: { Referer: page } }), page);
+    const ask = async (page: string) => ctx.html(await ctx.http.text(page, { method: "POST", form: { View: "1" }, headers: { Referer: page } }), page);
+    if (!doc?.one(".serversList li[data-link]")) doc = await ask(url);
+    if (!doc.one(".serversList li[data-link]")) {
+      // a form sent to an address that redirects is lost: send it to the one the page ends up on
+      const page = (await ctx.http.request("GET", url)).url;
+      if (page && page !== url) doc = await ask(page);
     }
     const out: VideoServer[] = doc.all(".serversList li[data-link]").flatMap((li): VideoServer[] => {
       const link = li.href("data-link");
