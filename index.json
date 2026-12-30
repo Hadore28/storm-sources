@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sdk": 2,
-  "generatedAt": "2026-12-26T09:55:16.546Z",
+  "generatedAt": "2026-12-30T16:35:08.261Z",
   "extensions": [
     {
       "pkg": "storm.anisto.anime3rb",
@@ -260,18 +260,12 @@
     {
       "pkg": "storm.mangasto.sites-ar",
       "name": "Manga sites: Arabic",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "app": "mangasto",
-      "file": "extensions/storm.mangasto.sites-ar-1.0.2.js",
-      "sha256": "a7269b790cdea934165370117797629c0fa3a7f51d216b0835fca81023303799",
-      "size": 24978,
+      "file": "extensions/storm.mangasto.sites-ar-1.0.3.js",
+      "sha256": "f231f7c0b0f719ef3d2e415d12148f14a689ead1073177291cf0854493dfb6fc",
+      "size": 24857,
       "sources": [
-        {
-          "id": "hizomanga",
-          "name": "Hizo Manga",
-          "lang": "ar",
-          "rating": "safe"
-        },
         {
           "id": "mangastarz",
           "name": "Manga Starz",
@@ -309,7 +303,7 @@
           "rating": "safe"
         }
       ],
-      "changelog": "- Series and chapter ids no longer carry slashes, so every series opens."
+      "changelog": "- Manga Starz moved to starzmanga.org.\n- MangaLionz (the site is gone) and Anyone Manga (every chapter's images are encrypted) are removed.\n- Chapters a site protects (drawn in a canvas or with encrypted images) say they can only be read on the site, instead of opening empty.\n- Plugin and ajax links some sites print in the chapter list no longer show up as empty chapters."
     },
     {
       "pkg": "storm.mangasto.sites-en",
