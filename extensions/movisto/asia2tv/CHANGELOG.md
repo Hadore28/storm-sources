@@ -1,3 +1,7 @@
+## 1.0.6
+
+- The first player that works plays without waiting for the rest.
+
 ## 1.0.5
 
 - Mp4upload plays in storm's own player again.

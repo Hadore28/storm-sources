@@ -268,7 +268,7 @@ const topcinema = defineFilmSource({
 export default defineExtension({
   pkg: "storm.movisto.topcinema",
   name: "TopCinema",
-  version: "1.0.12",
+  version: "1.0.13",
   app: "movisto",
   sources: [topcinema],
 });

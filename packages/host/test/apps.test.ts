@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { defineAnimeSource, defineBookSource, defineExtension, defineFilmSource, defineNovelSource, type Extension } from "@storm-sources/sdk";
+import { defineAnimeSource, defineBookSource, defineExtension, defineFilmSource, defineNovelSource, type Context, type Extension } from "@storm-sources/sdk";
 import { SourceHost } from "../src/host";
+import { withDirect } from "../../../extensions/players";
 
 const base = { lang: "ar", baseUrl: "https://example.com", listings: [{ id: "latest", label: "Latest" }], filters: [] };
 
@@ -165,5 +166,29 @@ describe("registering", () => {
   test("a source missing what its app needs is refused", () => {
     const broken = { ...anime, id: "broken-x", servers: undefined };
     expect(() => new SourceHost().register(ext("anisto", [broken]))).toThrow(/missing servers/);
+  });
+});
+
+describe("players as they're found", () => {
+  const hls = (name: string) => ({ name, url: `https://cdn.example.com/${name}.m3u8`, kind: "hls" as const });
+  const after = <T>(ms: number, v: T) => new Promise<T>((done) => setTimeout(() => done(v), ms));
+  let asked = 0;
+  const slow = { ...anime, id: "slow", servers: async (ctx: Context) => (asked++, withDirect(ctx, [after(60, hls("a")), hls("b"), after(20, null), Promise.reject(new Error("down")), after(30, hls("c"))])) };
+  const host = new SourceHost();
+  host.register(ext("anisto", [slow]));
+
+  test("the first one is heard at once, in the source's order, and the full answer stays the same", async () => {
+    const heard: string[][] = [];
+    const late: string[][] = [];
+    const first = host.servers("slow", "a", "e1", (l) => heard.push(l.map((s) => s.name)));
+    const second = after(10, 0).then(() => host.servers("slow", "a", "e1", (l) => late.push(l.map((s) => s.name))));
+    expect((await first).map((s) => s.name)).toEqual(["a", "b", "c"]);
+    expect((await second).length).toBe(3);
+    expect(heard).toEqual([["b"], ["b", "c"], ["a", "b", "c"]]);
+    expect(late[0]).toEqual(["b"]);
+    expect(asked).toBe(1);
+    heard.length = 0;
+    expect((await host.servers("slow", "a", "e1", (l) => heard.push(l.map((s) => s.name)))).length).toBe(3);
+    expect(heard).toEqual([]);
   });
 });

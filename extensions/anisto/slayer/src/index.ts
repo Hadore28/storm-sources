@@ -166,7 +166,7 @@ const slayer = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.slayer",
   name: "AnimeSlayer",
-  version: "1.0.19",
+  version: "1.0.20",
   app: "anisto",
   sources: [slayer],
 });

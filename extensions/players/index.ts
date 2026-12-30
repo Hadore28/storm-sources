@@ -564,24 +564,41 @@ async function read(ctx: Context, url: string, from?: string): Promise<{ streams
 
 /**
  * The same servers in the same order, a Megamax one opened into its copies; each one storm can read plays as a direct stream, a deleted one is marked, the rest stay embeds.
+ * A server still being looked up can be a promise, null when it comes to nothing. Whoever waits hears about each one as soon as it's ready.
  * `from` is the source's site, the page these players are embedded in.
  */
-export async function withDirect(ctx: Context, servers: VideoServer[], from?: string): Promise<VideoServer[]> {
-  // hosts storm knows get the budget before pages only the general reader might play
-  const wanted = servers.map((s, i) => ({ s, i, host: s.kind === "embed" && !s.download ? hostFor(s.url) : undefined })).filter((w) => w.host);
-  wanted.sort((a, b) => Number(a.host!.get === generic) - Number(b.host!.get === generic) || a.i - b.i);
-  const picked = new Set(wanted.slice(0, MAX_RESOLVED).map((w) => w.i));
+export async function withDirect(ctx: Context, servers: (VideoServer | null | Promise<VideoServer | null>)[], from?: string): Promise<VideoServer[]> {
+  // one that fails doesn't take the others with it
+  const all = servers.map((s) => Promise.resolve(s).catch(() => null));
+  const everyone = Promise.all(all);
+  let left = MAX_RESOLVED;
+  const ready: (VideoServer[] | undefined)[] = servers.map(() => undefined);
+  const open = async (wait: Promise<VideoServer | null>): Promise<VideoServer[]> => {
+    const s = await wait;
+    if (!s) return [];
+    const host = s.kind === "embed" && !s.download ? hostFor(s.url) : undefined;
+    if (!host) return [s];
+    // hosts storm knows get the budget before pages only the general reader might play
+    if (host.get === generic) await everyone;
+    if (left <= 0) return [s];
+    left--;
+    const many = host.get === megamax;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<{ streams: VideoServer[]; gone: boolean }>((done) => (timer = setTimeout(() => done({ streams: [], gone: false }), many ? RESOLVE_MS + MEGAMAX_MS : RESOLVE_MS)));
+    const { streams, gone } = await Promise.race([read(ctx, s.url, s.referer ?? from), late]);
+    clearTimeout(timer);
+    // Megamax holds copies on several hosts, and each one plays as a server of its own
+    if (many && streams.length) return streams.map((d) => ({ ...d, name: `${s.name} ${d.name}`, quality: d.quality ?? s.quality, audio: s.audio, lang: s.lang }));
+    const [d] = streams;
+    if (d) return [{ ...d, name: s.name, quality: s.quality ?? d.quality, audio: s.audio, lang: s.lang }];
+    return [gone ? { ...s, unavailable: true } : s];
+  };
   const resolved = await Promise.all(
-    servers.map(async (s, i): Promise<VideoServer[]> => {
-      if (!picked.has(i)) return [s];
-      const many = hostFor(s.url)?.get === megamax;
-      const late = new Promise<{ streams: VideoServer[]; gone: boolean }>((done) => setTimeout(() => done({ streams: [], gone: false }), many ? RESOLVE_MS + MEGAMAX_MS : RESOLVE_MS));
-      const { streams, gone } = await Promise.race([read(ctx, s.url, s.referer ?? from), late]);
-      // Megamax holds copies on several hosts, and each one plays as a server of its own
-      if (many && streams.length) return streams.map((d) => ({ ...d, name: `${s.name} ${d.name}`, quality: d.quality ?? s.quality, audio: s.audio, lang: s.lang }));
-      const [d] = streams;
-      if (d) return [{ ...d, name: s.name, quality: s.quality ?? d.quality, audio: s.audio, lang: s.lang }];
-      return [gone ? { ...s, unavailable: true } : s];
+    all.map(async (wait, i) => {
+      const got = await open(wait);
+      ready[i] = got;
+      if (got.some((s) => s.kind !== "embed" && !s.download)) ctx.found?.(ready.flatMap((r) => r ?? []));
+      return got;
     }),
   );
   return resolved.flat();

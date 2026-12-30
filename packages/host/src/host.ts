@@ -139,6 +139,8 @@ const filterKey = (f: FilterValues) => JSON.stringify(Object.keys(f).sort().map(
 export class SourceHost {
   private entries = new Map<string, Entry>();
   private inflight = new Map<string, Promise<unknown>>();
+  /** servers found so far by lookups still running, and who hears about them */
+  private early = new Map<string, { last?: VideoServer[]; hear: Set<(servers: VideoServer[]) => void> }>();
   readonly cache: Cache;
   private fetch: FetchLike;
 
@@ -364,10 +366,39 @@ export class SourceHost {
     });
   }
 
-  /** Where an episode plays, or a film when no episode is given. */
-  servers(id: string, itemId: string, episodeId?: string): Promise<VideoServer[]> {
-    return this.run(id, "servers", `${itemId}:${episodeId ?? ""}`, async (e, ctx) => {
+  /** Where an episode plays, or a film when no episode is given. `onFound` hears the ones ready so far, until the answer is complete. */
+  async servers(id: string, itemId: string, episodeId?: string, onFound?: (servers: VideoServer[]) => void): Promise<VideoServer[]> {
+    if (!onFound) return this.lookUp(id, itemId, episodeId);
+    const key = `${id}:${itemId}:${episodeId ?? ""}`;
+    const line = this.early.get(key) ?? { hear: new Set<(servers: VideoServer[]) => void>() };
+    this.early.set(key, line);
+    line.hear.add(onFound);
+    if (line.last) onFound(line.last);
+    try {
+      return await this.lookUp(id, itemId, episodeId);
+    } finally {
+      line.hear.delete(onFound);
+      if (!line.hear.size && this.early.get(key) === line) this.early.delete(key);
+    }
+  }
+
+  private lookUp(id: string, itemId: string, episodeId?: string): Promise<VideoServer[]> {
+    const key = `${itemId}:${episodeId ?? ""}`;
+    return this.run(id, "servers", key, async (e, base) => {
       const where = `${id} servers of ${episodeId ?? itemId}`;
+      const ctx: Context = {
+        ...base,
+        found: (servers) => {
+          const line = this.early.get(`${id}:${key}`);
+          if (!line) return;
+          try {
+            line.last = checkServers(servers, where);
+          } catch {
+            return; // nothing that plays yet
+          }
+          for (const hear of line.hear) hear(line.last);
+        },
+      };
       if (e.app === "anisto") {
         if (!episodeId) throw new SourceError("not-found", `${where}: which episode?`);
         return checkServers(await e.source.servers(ctx, itemId, episodeId), where);

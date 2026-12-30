@@ -189,7 +189,7 @@ arabseed.cache = { servers: 10 * 60_000 };
 export default defineExtension({
   pkg: "storm.movisto.arabseed",
   name: "ArabSeed",
-  version: "1.0.5",
+  version: "1.0.6",
   app: "movisto",
   sources: [arabseed],
 });

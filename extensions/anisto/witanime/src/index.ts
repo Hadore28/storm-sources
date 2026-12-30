@@ -275,19 +275,23 @@ const witanime = defineAnimeSource({
       ...pick(manifest.players, MAX_STREAMS).map((s) => [s, "stream"] as const),
       ...pick(manifest.downloads, MAX_DOWNLOADS).map((s) => [s, "download"] as const),
     ];
-    const opened: (VideoServer | null)[] = [];
-    for (const [i, [s, kind]] of wanted.entries()) {
-      if (i > 0) await sleep(GATE_GAP_MS);
-      opened.push(await open(s, kind));
-    }
-    return withDirect(ctx, opened.filter((s): s is VideoServer => !!s), `${SITE}/`);
+    let gate: Promise<unknown> = Promise.resolve();
+    const opened = wanted.map(([s, kind], i) => {
+      const mine = gate.then(async () => {
+        if (i > 0) await sleep(GATE_GAP_MS);
+        return open(s, kind);
+      });
+      gate = mine.catch(() => null);
+      return mine;
+    });
+    return withDirect(ctx, opened, `${SITE}/`);
   },
 });
 
 export default defineExtension({
   pkg: "storm.anisto.witanime",
   name: "WitAnime",
-  version: "1.0.20",
+  version: "1.0.21",
   app: "anisto",
   sources: [witanime],
 });

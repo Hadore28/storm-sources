@@ -177,7 +177,7 @@ const egybest = defineFilmSource({
 export default defineExtension({
   pkg: "storm.movisto.egybest",
   name: "EgyBest",
-  version: "1.0.13",
+  version: "1.0.14",
   app: "movisto",
   sources: [egybest],
 });

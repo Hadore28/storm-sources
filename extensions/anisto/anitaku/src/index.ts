@@ -202,7 +202,7 @@ const anitaku = defineAnimeSource({
 export default defineExtension({
   pkg: "storm.anisto.anitaku",
   name: "AniTaku",
-  version: "1.0.19",
+  version: "1.0.20",
   app: "anisto",
   sources: [anitaku],
 });

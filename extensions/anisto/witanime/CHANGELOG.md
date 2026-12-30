@@ -1,3 +1,7 @@
+## 1.0.21
+
+- Each player is opened as soon as the site gives it, and the first one that works plays without waiting for the rest.
+
 ## 1.0.20
 
 - Mp4upload plays in storm's own player again.

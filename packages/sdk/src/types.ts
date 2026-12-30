@@ -637,4 +637,6 @@ export interface Context {
   cache: Cache;
   settings: SettingValues;
   log(message: string, data?: unknown): void;
+  /** Hands over the servers ready so far while the rest are looked up; missing where nobody is waiting. */
+  found?(servers: VideoServer[]): void;
 }
