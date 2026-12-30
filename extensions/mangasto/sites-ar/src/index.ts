@@ -8,7 +8,7 @@ import sites from "./sites.json";
 export default defineExtension({
   pkg: "storm.mangasto.sites-ar",
   name: "Manga sites: Arabic",
-  version: "1.0.2",
+  version: "1.0.3",
   app: "mangasto",
   sources: themeSources(sites as ThemeSite[]),
 });

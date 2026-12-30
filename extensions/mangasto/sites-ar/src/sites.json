@@ -1,16 +1,6 @@
 [
  {
   "theme": "madara",
-  "id": "hizomanga",
-  "name": "Hizo Manga",
-  "lang": "ar",
-  "url": "https://hizomanga.net",
-  "mirrors": [],
-  "mixed": false,
-  "path": "serie"
- },
- {
-  "theme": "madara",
   "id": "mangastarz",
   "name": "Manga Starz",
   "lang": "ar",

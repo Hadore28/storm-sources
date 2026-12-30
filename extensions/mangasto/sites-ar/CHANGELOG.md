@@ -1,3 +1,7 @@
+## 1.0.3
+
+- Hizo Manga is removed: its site is gone and the address was sold.
+
 ## 1.0.2
 
 - Manga Starz moved to starzmanga.org.
