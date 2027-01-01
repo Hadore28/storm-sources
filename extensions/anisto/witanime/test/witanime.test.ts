@@ -1,4 +1,18 @@
+import { afterAll } from "bun:test";
 import { contractTests } from "@storm-sources/host/testkit";
 import witanime from "../src/index";
+
+// the recordings are of fall 2026 and "this season" goes by the date, so the clock runs from then
+if (!process.env.STORM_LIVE) {
+  const Real = Date;
+  const shift = Real.parse("2026-11-15T12:00:00Z") - Real.now();
+  globalThis.Date = class extends Real {
+    constructor(...a: ConstructorParameters<DateConstructor>) {
+      super(...((a.length ? a : [Real.now() + shift]) as [number]));
+    }
+    static now = () => Real.now() + shift;
+  } as DateConstructor;
+  afterAll(() => void (globalThis.Date = Real));
+}
 
 contractTests(witanime, [{ source: "witanime", item: "death-note", search: { query: "death note", expect: "Death Note" }, minItems: 10, minChapters: 30 }], `${import.meta.dir}/fixtures`);
